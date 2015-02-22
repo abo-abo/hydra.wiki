@@ -1,0 +1,31 @@
+# Helm Like 
+
+```lisp
+(defhydra helm-like-unite ()
+  "vim movement"
+  ("?" helm-help "help")
+  ("<escape>" keyboard-escape-quit "exit")
+  ("<SPC>" helm-toggle-visible-mark "mark")
+  ("a" helm-toggle-all-marks "(un)mark all")
+  ("e" helm-swoop-edit "edit")
+  ;; not sure if there's a better way to do this
+  ("/" (lambda ()
+          (interactive)
+          (execute-kbd-macro [?\C-s]))
+       "search")
+  ("v" helm-execute-persistent-action)
+  ;("d" helm-buffer-run-kill-buffer); FIXME Needs argument
+  ("g" helm-beginning-of-buffer nil)
+  ("G" helm-end-of-buffer nil)
+  ("j" helm-next-line nil)
+  ("k" helm-previous-line nil)
+  ("J" helm-next-source nil) ; No need for JOIN
+  ("K" helm-previous-source nil)
+  ("}" helm-next-source nil)
+  ("{" helm-previous-source nil)
+  ("C-o" helm-next-source)
+  ("i" nil "cancel"))
+(define-key helm-map (kbd "<escape>") 'helm-like-unite/body)
+(define-key helm-map (kbd "C-k") 'helm-like-unite/body)
+(define-key helm-map (kbd "C-o") 'helm-like-unite/body)
+```

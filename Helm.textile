@@ -19,9 +19,9 @@
   ("G" helm-end-of-buffer nil)
   ("j" helm-next-line nil)
   ("k" helm-previous-line nil)
-  ("J" helm-next-source nil) ; No need for JOIN
+  ("J" helm-next-source nil) ; No need for JOIN (usual vim action for J)
   ("K" helm-previous-source nil)
-  ("}" helm-next-source nil)
+  ("}" helm-next-source nil) ; Similar to VIMs next paragraph
   ("{" helm-previous-source nil)
   ("C-o" helm-next-source)
   ("i" nil "cancel"))

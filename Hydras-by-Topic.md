@@ -4,3 +4,4 @@ You can also explore many hydras [with a github code search](https://github.com/
 
 * [Emacs Commands](Emacs)
 * [Helm](Helm)
+* [Projectile](Projectile)

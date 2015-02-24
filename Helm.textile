@@ -14,11 +14,13 @@
           (execute-kbd-macro [?\C-s]))
        "search")
   ("v" helm-execute-persistent-action)
-  ;("d" helm-buffer-run-kill-buffer); FIXME Needs argument
+  ("d" helm-buffer-run-kill-buffer)
   ("g" helm-beginning-of-buffer nil)
   ("G" helm-end-of-buffer nil)
   ("j" helm-next-line nil)
   ("k" helm-previous-line nil)
+  ("C-d" (helm-next-line 10) nil)
+  ("C-u" (helm-previous-line 10) nil)
   ("J" helm-next-source nil) ; No need for JOIN (usual vim action for J)
   ("K" helm-previous-source nil)
   ("}" helm-next-source nil) ; Similar to VIMs next paragraph

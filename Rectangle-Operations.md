@@ -1,7 +1,9 @@
 ```elisp
 (bind-key
  "C-x SPC"
- (defhydra rectangle-operations (:body-pre (rectangle-mark-mode))
+ (defhydra rectangle-operations (:body-pre (rectangle-mark-mode 1)
+                                 :foreign-keys run
+                                 :post (deactivate-mark))
    "
   rectangle operations
 
@@ -11,10 +13,10 @@
   a:          align by input regexp
 
 "
-   ("<left>"   backward-char nil :foreign-keys run)
-   ("<right>"  forward-char  nil :foreign-keys run)
-   ("<up>"     previous-line nil :foreign-keys run)
-   ("<down>"   next-line     nil :foreign-keys run)
+   ("<left>"   backward-char nil)
+   ("<right>"  forward-char  nil)
+   ("<up>"     previous-line nil)
+   ("<down>"   next-line     nil)
    ("SPC"      rectangle-mark-mode    "mark")
    ("d"        kill-rectangle         "delete")
    ("c"        copy-rectangle-as-kill "copy")

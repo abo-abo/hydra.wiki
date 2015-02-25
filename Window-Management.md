@@ -6,7 +6,7 @@
 Delete: _o_nly  _da_ce  _dw_indow  _db_uffer  _df_rame
   Move: _s_wap
 Frames: _f_rame new  _df_ delete
-  Misc: _m_ark _a_ce"
+  Misc: _m_ark _a_ce  _u_ndo  _r_edo"
   ("h" windmove-left nil)
   ("j" windmove-down nil)
   ("k" windmove-up nil)
@@ -26,6 +26,8 @@ Frames: _f_rame new  _df_ delete
   ("v" split-window-right nil)
   ("x" split-window-below nil)
   ;("t" transpose-frame "'")
+  ("u" winner-undo nil)
+  ("r" winner-redo nil) ;;Fixme, not working?
   ("o" delete-other-windows nil :exit t)
   ("a" ace-window nil :exit t)
   ("f" new-frame nil :exit t)

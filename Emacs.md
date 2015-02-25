@@ -17,8 +17,7 @@ Repeatable yank(-pop) command, with an option to switch to a list view using `he
 Repeatable page navigation commands, handy for large files with page delimiters. 
 
 ``` lisp
-(defhydra hydra-page (:bind (lambda (key cmd) (define-key ctl-x-map key cmd))
-                      :pre (widen))
+(defhydra hydra-page (ctl-x-map "" :pre (widen))
   "page"
   ("]" forward-page "next")
   ("[" backward-page "prev")

@@ -44,3 +44,4 @@ This hydra let you run certain helm actions to navigate and run actions on the i
 (define-key helm-map (kbd "C-k") 'helm-like-unite/body)
 (define-key helm-map (kbd "C-o") 'helm-like-unite/body)
 ```
+![hydra-helm](http://i.imgur.com/Qj0IbFU.png)

@@ -45,3 +45,7 @@ This hydra let you run certain helm actions to navigate and run actions on the i
 (define-key helm-map (kbd "C-o") 'helm-like-unite/body)
 ```
 ![hydra-helm](http://i.imgur.com/Qj0IbFU.png)
+
+# Ideas/Todo
+
+Provide an special key which starts up a nested Hydra that deals with actions depending on which kind of helm session we have (Buffer, File, Bookmark, Command etc).

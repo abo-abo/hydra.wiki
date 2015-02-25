@@ -36,7 +36,7 @@ Enhanced goto-line command:
      *  `M-w` -- save the region to the kill-ring and exit the hydra
 
 ``` lisp
-(defhydra hydra-goto-line (:bind (lambda (key cmd) (define-key goto-map key cmd))
+(defhydra hydra-goto-line (goto-map ""
                            :pre (linum-mode 1)
                            :post (linum-mode -1))
   "goto-line"

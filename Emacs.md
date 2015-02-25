@@ -24,3 +24,24 @@ Repeatable page navigation commands, handy for large files with page delimiters.
   ("[" backward-page "prev")
   ("n" narrow-to-page "narrow" :bind nil :exit t))
 ```
+
+### Goto Line
+Enhanced goto-line command:
+ * Temporarily show line-numbers while the hydra is active
+ * Use `m` to set the mark and `g` to jump to another line, i.e. to mark a range of lines by number.
+ * Note that prefix arguments work, for example: 
+     *  `M-g 50 RET`  -- go to line 50
+     *  `5 5 g` -- jump ahead to line 55
+     *  `m` -- set the mark
+     *  `6 5 g` -- extend the marked region to line 65
+     *  `M-w` -- save the region to the kill-ring and exit the hydra
+
+``` lisp
+(defhydra hydra-goto-line (:bind (lambda (key cmd) (define-key goto-map key cmd))
+                           :pre (linum-mode 1)
+                           :post (linum-mode -1))
+  "goto-line"
+  ("g" goto-line "go")
+  ("m" set-mark-command "mark" :bind nil)
+  ("q" nil "quit"))
+```

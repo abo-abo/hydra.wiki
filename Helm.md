@@ -20,7 +20,7 @@ This hydra let you run certain helm actions to navigate and run actions on the i
           (execute-kbd-macro [?\C-s]))
    nil)
   ("v" helm-execute-persistent-action nil)
-  ("d" helm-buffer-run-kill-persistent nil)
+  ("d" helm-buffer-run-kill-persistent nil);; Only for buffer helms
   ("g" helm-beginning-of-buffer nil)
   ("G" helm-end-of-buffer nil)
   ("j" helm-next-line nil)

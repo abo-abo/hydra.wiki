@@ -44,3 +44,13 @@ Enhanced goto-line command:
   ("m" set-mark-command "mark" :bind nil)
   ("q" nil "quit"))
 ```
+
+### Moving Text
+Simple hydra to move current line (or region, if there is one) up and down. Requires [`move-text.el`](http://www.emacswiki.org/emacs/move-text.el), which can be installed from MELPA.
+
+``` lisp
+(defhydra hydra-move-text ()
+  "Move text"
+  ("u" move-text-up "up")
+  ("d" move-text-down "down"))
+```

@@ -15,6 +15,7 @@
        "search")
   ("v" helm-execute-persistent-action "view")
   ("d" helm-buffer-run-kill-buffer "delete")
+  ("f" helm-follow-mode "follow")
   ("g" helm-beginning-of-buffer nil)
   ("G" helm-end-of-buffer nil)
   ("j" helm-next-line nil)

@@ -26,7 +26,7 @@
   ("k" helm-previous-line nil)
   ("t" helm-scroll-other-window nil)
   ("T" helm-scroll-other-window-down nil)
-  ("C-d" (helm-next-line 10) nil)
+  ("C-d" (helm-next-line 10) nil);;FIXME, I work badly with follow mode
   ("C-u" (helm-pr vious-line 10) nil)
   ("J" helm-next-source nil) ; No need for JOIN
   ("K" helm-previous-source nil)

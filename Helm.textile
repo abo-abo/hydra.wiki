@@ -18,7 +18,7 @@
           (execute-kbd-macro [?\C-s]))
    nil)
   ("v" helm-execute-persistent-action nil)
-  ("d" helm-buffer-run-kill-buffer); Needs argument
+  ("d" helm-buffer-run-kill-buffer nil)
   ("g" helm-beginning-of-buffer nil)
   ("G" helm-end-of-buffer nil)
   ("j" helm-next-line nil)

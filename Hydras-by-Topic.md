@@ -6,3 +6,4 @@ You can also explore many hydras [with a github code search](https://github.com/
 * [Window Management](Window-Management)
 * [Helm](Helm)
 * [Projectile](Projectile)
+* [Git-gutter](Git-gutter)

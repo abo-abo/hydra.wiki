@@ -3,7 +3,7 @@
 This hydra allows navigating between git diff hunks in the buffer, and acting on them (staging, reverting, ...). It requires [git-gutter](https://github.com/syohex/emacs-git-gutter) (or [git-gutter-fringe](https://github.com/syohex/emacs-git-gutter-fringe)), which can be installed from MELPA.
 
 ```elisp
-(defhydra git-gutter-hydra
+(defhydra hydra-git-gutter
     (:pre (git-gutter-mode 1))
   "
 Git:

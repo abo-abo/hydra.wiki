@@ -1,4 +1,4 @@
-This is an expansion of hydra from
+This is an expansion of the hydra from
 [org-mode block templates in Hydra](http://oremacs.com/2015/03/07/hydra-org-templates/). Instead of
 using skeletons, different programming language src blocks can have their own keys in this
 hydra. The few below are just examples. This approach could be expanded further by adding

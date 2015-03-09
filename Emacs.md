@@ -54,3 +54,21 @@ Simple hydra to move current line (or region, if there is one) up and down. Requ
   ("u" move-text-up "up")
   ("d" move-text-down "down"))
 ```
+
+### Finding a file 
+(Look ma, no modifiers!)
+
+This example was proposed [here](http://emacs.stackexchange.com/a/9898/780) on Stack Exchange. It binds the key sequence `xf` to `ido-find-file` while still allowing you to type "x" normally for any other purpose. The hydra times out after half a second so if you really need to type "xf" you can hit the `x`, wait a moment, and then proceed.
+
+``` lisp 
+(defun x-hydra-pre ()
+  (insert "x")
+  (hydra-timeout 0.5))
+
+(defhydra x-hydra (:body-pre x-hydra-pre
+                   :color blue
+                   :hint nil)
+  ("f" (progn (zap-to-char -1 ?x) (ido-find-file))))
+
+(global-set-key "x" #'x-hydra/body)
+```

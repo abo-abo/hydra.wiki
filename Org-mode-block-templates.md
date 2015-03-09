@@ -14,7 +14,7 @@ _s_rc     ^ ^         plant_u_ml      _H_TML:
 _h_tml    ^ ^         ^ ^             _A_SCII:
 "
   ("s" (hot-expand "<s"))
-  ("e" (hot-expand "<e"))
+  ("E" (hot-expand "<e"))
   ("q" (hot-expand "<q"))
   ("v" (hot-expand "<v"))
   ("c" (hot-expand "<c"))

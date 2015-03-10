@@ -1,5 +1,7 @@
 ### Yank
-Repeatable yank(-pop) command, with an option to switch to a list view using `helm` or `browse-kill-ring`.
+
+Repeatable yank(-pop) command, with an option to switch to a list view using `helm` or
+`browse-kill-ring`.
 
 ``` lisp
 (defhydra hydra-yank-pop ()
@@ -13,22 +15,25 @@ Repeatable yank(-pop) command, with an option to switch to a list view using `he
 (global-set-key (kbd "C-y") #'hydra-yank-pop/yank)
 ```
 
-### Page navigation
-Repeatable page navigation commands, handy for large files with page delimiters. 
+### Page Navigation
+
+Repeatable page navigation commands, handy for large files with page
+delimiters.
 
 ``` lisp
 (defhydra hydra-page (ctl-x-map "" :pre (widen))
   "page"
   ("]" forward-page "next")
-  ("[" backward-page "prev")
+  ("&#91;" backward-page "prev")
   ("n" narrow-to-page "narrow" :bind nil :exit t))
 ```
 
 ### Goto Line
+
 Enhanced goto-line command:
  * Temporarily show line-numbers while the hydra is active
  * Use `m` to set the mark and `g` to jump to another line, i.e. to mark a range of lines by number.
- * Note that prefix arguments work, for example: 
+ * Note that prefix arguments work, for example:
      *  `M-g 50 RET`  -- go to line 50
      *  `5 5 g` -- jump ahead to line 55
      *  `m` -- set the mark
@@ -45,8 +50,10 @@ Enhanced goto-line command:
   ("q" nil "quit"))
 ```
 
-### Moving Text
-Simple hydra to move current line (or region, if there is one) up and down. Requires [`move-text.el`](http://www.emacswiki.org/emacs/move-text.el), which can be installed from MELPA.
+### Move Text
+
+Simple hydra to move current line (or region, if there is one) up and down. Requires
+[`move-text.el`](http://www.emacswiki.org/emacs/move-text.el), which can be installed from MELPA.
 
 ``` lisp
 (defhydra hydra-move-text ()
@@ -55,12 +62,15 @@ Simple hydra to move current line (or region, if there is one) up and down. Requ
   ("d" move-text-down "down"))
 ```
 
-### Finding a file 
+### Find file with <kbd>xf</kbd>
 (Look ma, no modifiers!)
 
-This example was proposed [here](http://emacs.stackexchange.com/a/9898/780) on Stack Exchange. It binds the key sequence `xf` to `ido-find-file` while still allowing you to type "x" normally for any other purpose. The hydra times out after half a second so if you really need to type "xf" you can hit the `x`, wait a moment, and then proceed.
+This example was proposed [here](http://emacs.stackexchange.com/a/9898/780) on Stack Exchange. It
+binds the key sequence <kbd>xf</kbd> to `ido-find-file` while still allowing you to type "x"
+normally for any other purpose. The hydra times out after half a second so if you really need to
+type "xf" you can hit the <kbd>x</kbd>, wait a moment, and then proceed.
 
-``` lisp 
+```lisp
 (defun x-hydra-pre ()
   (insert "x")
   (hydra-timeout 0.5))

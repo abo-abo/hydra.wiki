@@ -14,7 +14,8 @@
   ("b"  projectile-switch-to-buffer-other-window "buffer")
   ("q"  nil                                      "cancel" :color blue))
 
-(defhydra hydra-projectile (:color teal)
+(defhydra hydra-projectile (:color teal
+                            :hint nil)
   "
      PROJECTILE: %(projectile-project-root)
 
@@ -27,32 +28,37 @@ _s-f_: file            _a_: ag                _i_: Ibuffer           _c_: cache 
   _d_: dir
 
 "
-  ("a"   projectile-ag                      nil)
-  ("b"   projectile-switch-to-buffer        nil)
-  ("c"   projectile-invalidate-cache        nil)
-  ("d"   projectile-find-dir                nil)
-  ("s-f" projectile-find-file               nil)
-  ("ff"  projectile-find-file-dwim          nil)
-  ("fd"  projectile-find-file-in-directory  nil)
-  ("g"   ggtags-update-tags                 nil)
-  ("s-g" ggtags-update-tags                 nil)
-  ("i"   projectile-ibuffer                 nil)
-  ("K"   projectile-kill-buffers            nil)
-  ("s-k" projectile-kill-buffers            nil)
-  ("m"   projectile-multi-occur             nil)
-  ("o"   projectile-multi-occur             nil)
-  ("s-p" projectile-switch-project          "switch project")
-  ("p"   projectile-switch-project          nil)
-  ("s"   projectile-switch-project          nil)
-  ("r"   projectile-recentf                 nil)
-  ("x"   projectile-remove-known-project    nil)
-  ("X"   projectile-cleanup-known-projects  nil)
-  ("z"   projectile-cache-current-file      nil)
+  ("a"   projectile-ag)
+  ("b"   projectile-switch-to-buffer)
+  ("c"   projectile-invalidate-cache)
+  ("d"   projectile-find-dir)
+  ("s-f" projectile-find-file)
+  ("ff"  projectile-find-file-dwim)
+  ("fd"  projectile-find-file-in-directory)
+  ("g"   ggtags-update-tags)
+  ("s-g" ggtags-update-tags)
+  ("i"   projectile-ibuffer)
+  ("K"   projectile-kill-buffers)
+  ("s-k" projectile-kill-buffers)
+  ("m"   projectile-multi-occur)
+  ("o"   projectile-multi-occur)
+  ("s-p" projectile-switch-project "switch project")
+  ("p"   projectile-switch-project)
+  ("s"   projectile-switch-project)
+  ("r"   projectile-recentf)
+  ("x"   projectile-remove-known-project)
+  ("X"   projectile-cleanup-known-projects)
+  ("z"   projectile-cache-current-file)
   ("`"   hydra-projectile-other-window/body "other window")
-  ("q"   nil                                "cancel" :color blue))
+  ("q"   nil "cancel" :color blue))
 ```
 
-*Note: You can learn about the use of `^` for clean indentation in the `defhydra` code from [here](https://github.com/abo-abo/hydra/issues/49). The `^` character is replaced with `""` string (empty string) in [hydra.el](https://github.com/abo-abo/hydra/blob/989ed9555c071a42758c61da3f7544da3f32a20e/hydra.el#L442). That allows for visually pleasing aligned text in the hydra code as well as in the rendered hint window.*
+*Note: You can learn about the use of `^` for clean indentation in the `defhydra` code from
+ [here](https://github.com/abo-abo/hydra/issues/49). The `^` character is replaced with `""` string
+ (empty string) in
+ [hydra.el](https://github.com/abo-abo/hydra/blob/989ed9555c071a42758c61da3f7544da3f32a20e/hydra.el#L442). That
+ allows for visually pleasing aligned text in the hydra code as well as in the rendered hint
+ window.*
 
 ### Outcome
 ![hydra-projectile](http://i.imgur.com/zmVyRmn.png)

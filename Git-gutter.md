@@ -1,10 +1,13 @@
 # Navigation among git hunks
 
-This hydra allows navigating between git diff hunks in the buffer, and acting on them (staging, reverting, ...). It requires [git-gutter](https://github.com/syohex/emacs-git-gutter) (or [git-gutter-fringe](https://github.com/syohex/emacs-git-gutter-fringe)), which can be installed from MELPA.
+This hydra allows navigating between git diff hunks in the buffer, and acting on them (staging,
+reverting, ...). It requires [git-gutter](https://github.com/syohex/emacs-git-gutter) (or
+[git-gutter-fringe](https://github.com/syohex/emacs-git-gutter-fringe)), which can be installed from
+MELPA.
 
-```elisp
-(defhydra hydra-git-gutter
-  (:pre (git-gutter-mode 1))
+```cl
+(defhydra hydra-git-gutter (:body-pre (git-gutter-mode 1)
+                            :hint nil)
   "
 Git gutter:
   _j_: next hunk        _s_tage hunk     _q_uit
@@ -13,22 +16,21 @@ Git gutter:
   _h_: first hunk
   _l_: last hunk        set start _R_evision
 "
-  ("j" git-gutter:next-hunk                 nil)
-  ("k" git-gutter:previous-hunk             nil)
+  ("j" git-gutter:next-hunk)
+  ("k" git-gutter:previous-hunk)
   ("h" (progn (goto-char (point-min))
-              (git-gutter:next-hunk 1))     nil)
+              (git-gutter:next-hunk 1)))
   ("l" (progn (goto-char (point-min))
-              (git-gutter:previous-hunk 1)) nil)
-  ("s" git-gutter:stage-hunk                nil)
-  ("r" git-gutter:revert-hunk               nil)
-  ("p" git-gutter:popup-hunk                nil)
-  ("R" git-gutter:set-start-revision        nil)
-  ("q" nil nil :color blue)
+              (git-gutter:previous-hunk 1)))
+  ("s" git-gutter:stage-hunk)
+  ("r" git-gutter:revert-hunk)
+  ("p" git-gutter:popup-hunk)
+  ("R" git-gutter:set-start-revision)
+  ("q" nil :color blue)
   ("Q" (progn (git-gutter-mode -1)
               ;; git-gutter-fringe doesn't seem to
               ;; clear the markup right away
               (sit-for 0.1)
               (git-gutter:clear))
-   nil :color blue))
+       :color blue))
 ```
-

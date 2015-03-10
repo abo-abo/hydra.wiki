@@ -46,7 +46,7 @@ _J_ ^ ^ _j_ ^ ^     _U_nmark all     _d_elete
 (define-key helm-map (kbd "C-k") 'helm-like-unite/body)
 (define-key helm-map (kbd "C-o") 'helm-like-unite/body)
 ```
-![hydra-helm](http://i.imgur.com/Qj0IbFU.png)
+![hydra-helm](images/hydra-helm-unite.png)
 
 # Auxiliary functions
 
@@ -60,7 +60,8 @@ you've marked:
   (if (equal (cdr (assoc 'name (helm-get-current-source)))
              "Buffers")
       (with-helm-alive-p
-        (helm-attrset 'kill-action '(helm-persistent-kill-buffers . never-split))
+        (helm-attrset 'kill-action
+                      '(helm-persistent-kill-buffers . never-split))
         (helm-execute-persistent-action 'kill-action))
     (user-error "Only works for buffers")))
 

@@ -3,6 +3,7 @@
 * [[Basics]]
 * [[Custom-Parameters]]
 * [[Hydra-Colors]]
+* [[Nesting-Hydras]]
 
 # Example hydras
 ## Emacs

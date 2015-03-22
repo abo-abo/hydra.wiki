@@ -1,6 +1,6 @@
 Hydras are great for documenting key bindings that are seldom used. Unicode characters are a prime example: they are available in all modern emacsen as long as you have the right font to display them. The document string takes all guesswork out from selecting the right one by showing you the Unicode characters.
 
-See  (http://heikkil.github.io/blog/2015/03/22/hydra-for-unicode-input-in-emacs/)[the story behind this hydra].
+See [the story behind this hydra](http://heikkil.github.io/blog/2015/03/22/hydra-for-unicode-input-in-emacs/).
 
 ````cl
      (defun my/insert-unicode (unicode-name)

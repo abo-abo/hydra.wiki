@@ -82,4 +82,4 @@ to answer these questions.
 # Ideas/Todo
 
 Provide an special key which starts up a nested Hydra that deals with actions depending on which
-kind of helm session we have (Buffer, File, Bookmark, Command etc).
+kind of helm session we have (Buffer, File, Bookmark, Command etc). For instance, `helm-swoop-edit` vs `helm-multi-swoop-edit`.

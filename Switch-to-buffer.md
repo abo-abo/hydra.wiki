@@ -31,7 +31,7 @@
       (names nil))
   (global-set-key
    "\C-o"
-   (defhydra my/other-buffer
+   (defhydra my/switch-to-buffer
      (:exit t
       :body-pre (setq list (my/name-of-buffers 4)
                       names (my/number-names list)))
@@ -59,7 +59,7 @@ If you don't need to visit buffers in the "other window", a variant of this hydr
       (names nil))
   (global-set-key
    "\C-o"
-   (defhydra my/other-buffer
+   (defhydra my/switch-to-buffer
      (:exit t
       :body-pre (setq list (my/name-of-buffers 4)
                       names (my/number-names list)))

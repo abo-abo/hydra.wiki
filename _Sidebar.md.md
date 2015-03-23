@@ -11,6 +11,7 @@
 * [[Window-Management]]
 * [[Org-mode-block-templates]]
 * [[Rectangle-Operations]]
+* [[Switch-to-buffer]]
 
 ## Emacs Plugins
 * [[Helm]]

@@ -72,7 +72,6 @@ if the hydra is exiting."
 
 (defvar visit-hydra--next '())
 (defun visit-hydra--call-next (&optional force)
-  "foo"
   (when (eq 'exit (car visit-hydra--next))
     (pop visit-hydra--next)
     (when visit-hydra--next

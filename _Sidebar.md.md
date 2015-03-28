@@ -18,3 +18,4 @@
 * [[Git-gutter]]
 * [[Helm]]
 * [[Projectile]]
+* [[Smartparens]]

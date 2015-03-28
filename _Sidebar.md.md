@@ -14,7 +14,7 @@
 * [[Switch-to-buffer]]
 
 ## Emacs Plugins
+* [[Breadcrumb]]
+* [[Git-gutter]]
 * [[Helm]]
 * [[Projectile]]
-* [[Git-gutter]]
-* [[Breadcrumb]]

@@ -18,6 +18,7 @@
 * [[Breadcrumb]]
 * [[Git-gutter]]
 * [[Helm]]
+* [[Helm-2]]
 * [[Projectile]]
 * [[Smartparens]]
 * [[Twittering]]

@@ -12,6 +12,7 @@
 * [[Org-mode-block-templates]]
 * [[Rectangle-Operations]]
 * [[Switch-to-buffer]]
+* [[Unicode-input]]
 
 ## Emacs Plugins
 * [[Breadcrumb]]
@@ -20,4 +21,4 @@
 * [[Projectile]]
 * [[Smartparens]]
 * [[Twittering]]
-* [[Unicode-input]]
+

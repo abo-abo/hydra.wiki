@@ -7,3 +7,4 @@ You can also explore many hydras [with a github code search](https://github.com/
 * [Helm](Helm)
 * [Projectile](Projectile)
 * [Git-gutter](Git-gutter)
+* [Orgmode](orgmode)

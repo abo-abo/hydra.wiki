@@ -19,3 +19,4 @@
 * [[Helm]]
 * [[Projectile]]
 * [[Smartparens]]
+* [[Twittering]]

@@ -20,3 +20,4 @@
 * [[Projectile]]
 * [[Smartparens]]
 * [[Twittering]]
+* [[Unicode-input]]

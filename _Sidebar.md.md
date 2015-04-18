@@ -20,6 +20,7 @@
 * [[Helm]]
 * [[Helm (2)|Helm-2]]
 * [[Projectile]]
+* [[Projectile & Fixmee|Projectile-&-Fixmee]]
 * [[Smartparens]]
 * [[Twittering]]
 

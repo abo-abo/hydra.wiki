@@ -8,7 +8,7 @@ This is my hydra for Projectile and Fixmee Projects (I find them very purpose re
 (defhydra hydra-project (:color blue :hint nil :idle 0.4)
         "
                                                                     ╭────────────┐
-    Files             Search         Buffer               Do        │ Projectile │
+    Files             Search          Buffer             Do         │ Projectile │
   ╭─────────────────────────────────────────────────────────────────┴────────────╯
     [_f_] file          [_a_] ag          [_b_] switch         [_g_] magit
     [_l_] file dwim     [_A_] grep        [_v_] show all       [_p_] commander
@@ -18,7 +18,7 @@ This is my hydra for Projectile and Fixmee Projects (I find them very purpose re
     [_u_] test file     [_T_] make tags
     [_h_] root         
                                                                         ╭────────┐
-    Other Window      Run             Cache               Do            │ Fixmee │
+    Other Window      Run             Cache              Do             │ Fixmee │
   ╭──────────────────────────────────────────────────╯ ╭────────────────┴────────╯
     [_F_] file          [_U_] test        [_kc_] clear         [_x_] TODO & FIXME
     [_L_] dwim          [_m_] compile     [_kk_] add current   [_X_] toggle

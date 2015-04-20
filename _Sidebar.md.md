@@ -19,6 +19,7 @@
 * [[Git-gutter]]
 * [[Helm]]
 * [[Helm (2)|Helm-2]]
+* [[pdf-tools]]
 * [[Projectile]]
 * [[Projectile & Fixmee|Projectile-&-Fixmee]]
 * [[Smartparens]]

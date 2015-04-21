@@ -16,6 +16,7 @@
 
 ## Emacs Plugins
 * [[Breadcrumb]]
+* [[fold-dwim]]
 * [[Git-gutter]]
 * [[Helm]]
 * [[Helm (2)|Helm-2]]

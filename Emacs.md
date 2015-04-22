@@ -122,3 +122,49 @@ _d_: subtree
 
 (global-set-key (kbd "C-c #") 'hydra-outline/body) ; by example
 ```
+
+### Occur
+This Hydra coupled by the saner occur defined [here](http://oremacs.com/2015/01/26/occur-dwim/) as well as some other customization allows:
+* searching for the regexp 
+* navigating matches without leaving the occur buffer
+* navigating using simple key strokes
+* hiding the occur buffer
+* re-attaching to the occur buffer in a split window
+
+Keystrokes having meaning to occur are preserved and should work as per defaults. For example <kbd>e</kbd> should put you in ```occur-edit-mode```, <kbd>q</kbd> should quit the occur mode, etc.
+
+Complete code is below:
+
+```lisp
+(defun occur-dwim ()
+  "Call `occur' with a sane default, chosen as the thing under point or selected region"
+  (interactive)
+  (push (if (region-active-p)
+            (buffer-substring-no-properties
+             (region-beginning)
+             (region-end))
+          (let ((sym (thing-at-point 'symbol)))
+            (when (stringp sym)
+              (regexp-quote sym))))
+        regexp-history)
+  (call-interactively 'occur))
+
+(add-hook 'occur-hook (lambda () (other-window 1)))
+
+(defun reattach-occur ()
+  (if (get-buffer "*Occur*")
+    (switch-to-buffer-other-window "*Occur*")
+    (hydra-occur-dwim/body) ))
+
+;; Used in conjunction with occur-mode-goto-occurrence-advice this helps keep
+;; focus on the *Occur* window and hides upon request in case needed later.
+(defhydra hydra-occur-dwim ()
+  "Occur mode"
+  ("o" occur-dwim "Start occur-dwim" :color red)
+  ("j" occur-next "Next" :color red)
+  ("k" occur-prev "Prev":color red)
+  ("h" delete-window "Hide" :color blue)
+  ("r" (reattach-occur) "Re-attach" :color red))
+
+(global-set-key (kbd "C-x o") 'hydra-occur-dwim/body)
+```

@@ -149,6 +149,13 @@ Complete code is below:
         regexp-history)
   (call-interactively 'occur))
 
+;; Keeps focus on *Occur* window, even when when target is visited via RETURN key.
+;; See hydra-occur-dwim for more options.
+(defadvice occur-mode-goto-occurrence (after occur-mode-goto-occurrence-advice activate)
+  (other-window 1)
+  (hydra-occur/body))
+
+;; Focus on *Occur* window right away.
 (add-hook 'occur-hook (lambda () (other-window 1)))
 
 (defun reattach-occur ()

@@ -20,6 +20,7 @@
 * [[Git-gutter]]
 * [[Helm]]
 * [[Helm (2)|Helm-2]]
+* [[Markdown-Mode]]
 * [[Pdf-tools]]
 * [[Projectile]]
 * [[Projectile & Fixmee|Projectile-&-Fixmee]]

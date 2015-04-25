@@ -26,4 +26,5 @@
 * [[Projectile & Fixmee|Projectile-&-Fixmee]]
 * [[Smartparens]]
 * [[Twittering]]
+* [[YASnippet]]
 

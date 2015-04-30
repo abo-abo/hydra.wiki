@@ -1,0 +1,149 @@
+The =defhydra= macro has the following argument list:
+
+#+begin_src elisp
+(NAME BODY &optional DOCSTRING &rest HEADS)
+#+end_src
+
+** =NAME=
+
+=NAME= is a symbol that serves as a namespace for the functions and
+variables defined by the hydra. Take this example hydra:
+
+#+begin_src elisp
+(defhydra hydra-zoom (global-map "<f2>")
+  "zoom"
+  ("g" text-scale-increase "in")
+  ("l" text-scale-decrease "out"))
+#+end_src
+
+Here, =NAME= is =hydra-zoom=. You can name your hydras as you wish,
+but since interactive functions (commands) will be generated, I prefer
+for each =NAME= to start with =hydra-=, so that when you use ~M-x~ you
+can immediately distinguish which commands belong to a hydra.
+
+The generated symbols will be:
+
+- =hydra-zoom/keymap= variable
+- =hydra-zoom/heads= variable
+- =hydra-zoom/hint= variable
+- =hydra-zoom/text-scale-increase= command
+- =hydra-zoom/text-scale-decrease= command
+- =hydra-zoom/body= command
+
+You should be mainly interested in just the generated the commands,
+unless you want to accomplish something very advanced.
+
+** =DOCSTRING=
+
+It is either:
+
+- Omitted: defaults to ="hydra"=.
+- A string without leading newline: no Ruby-style interpolation is used.
+- A string with a leading newline: Ruby-style interpolation is used.
+- A function call to either =hydra--table=, =concat=, or =format=: this call will be re-evaluated
+each time the docstring is re-displayed.
+
+** =BODY=
+
+=BODY= is a list =(BODY-MAP BODY-KEY &rest BODY-PLIST)=.
+
+If =BODY-MAP= and =BODY-KEY= are nil, you can omit them and treat
+=BODY= as the list =(&rest BODY-PLIST)=.
+
+*** =BODY-MAP=
+
+=BODY-MAP= is a keymap that is used to bind the entry points into hydra.  The
+most used option here is =global-map=, but any minor or major mode keymap will
+work as well.
+
+If you set =BODY-MAP= to nil, the heads will not be bound outside the
+hydra.  This means that, unless you bind some of them manually, you'll
+have to call the hydra with ~M-x~.
+
+*** =BODY-KEY=
+
+Each function generated from =HEADS= will be bound in =BODY-MAP= to
+=BODY-KEY= + =KEY=.  Take this example hydra:
+
+#+begin_src elisp
+(defhydra hydra-zoom (global-map "<f2>")
+  "zoom"
+  ("g" text-scale-increase "in")
+  ("l" text-scale-decrease "out"))
+#+end_src
+
+These particular values of =BODY-MAP= (=global-map=) and =BODY-KEY=
+(=<f2>=) result in the following generated code:
+
+#+begin_src elisp
+(define-key global-map (kbd "<f2> g") #'hydra-zoom/text-scale-increase)
+(define-key global-map (kbd "<f2> l") #'hydra-zoom/text-scale-decrease)
+#+end_src
+
+So it's clear from here that =BODY-KEY= should be compatible with
+=kbd=.  Also note that =BODY-KEY= can be an empty string =""=.
+
+*** =BODY-PLIST=
+
+This is the part where you can customize your hydra the most.  You can
+read up on what a plist is in [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Property-Lists.html][the Elisp manual]].
+
+Basically, you just need to know what types of keys are available, and
+what are the acceptable values for each key.
+
+**** =:exit=
+
+The =:exit= key is inherited by every head (they can override it) and
+influences what will happen after executing head's command:
+
+- =:exit nil= (the default) means that the hydra state will continue -
+  you'll still see the hint and be able to use short bindings.
+- =:exit t= means that the hydra state will stop.
+
+The most basic example is this one:
+
+#+begin_src elisp
+(defhydra hydra-toggle (:exit t)
+  ("a" abbrev-mode "abbrev")
+  ("d" toggle-debug-on-error "debug")
+  ("f" auto-fill-mode "fill")
+  ("t" toggle-truncate-lines "truncate")
+  ("w" whitespace-mode "whitespace")
+  ("q" nil "quit"))
+(global-set-key (kbd "C-c C-v") 'hydra-toggle/body)
+#+end_src
+
+This is almost equivalent to this code:
+
+#+begin_src elisp
+(global-set-key (kbd "C-c C-v a") 'abbrev-mode)
+(global-set-key (kbd "C-c C-v d") 'toggle-debug-on-error)
+(global-set-key (kbd "C-c C-v f") 'auto-fill-mode)
+(global-set-key (kbd "C-c C-v t") 'toggle-truncate-lines)
+(global-set-key (kbd "C-c C-v w") 'whitespace-mode)
+#+end_src
+
+The first difference is that you get a hint after ~C-c C-v~, otherwise
+the behavior is almost the same.  The second difference is that, with
+the approach above, you have bound ~C-c C-v~, and you can no longer
+use it as a prefix.
+
+If you want complete equivalence to the =global-set-key= approach, you
+can write it like this:
+
+#+begin_src elisp
+(defhydra hydra-toggle (global-map "C-c C-v"
+                        :exit t)
+  ("a" abbrev-mode)
+  ("d" toggle-debug-on-error)
+  ("f" auto-fill-mode)
+  ("t" toggle-truncate-lines)
+  ("w" whitespace-mode))
+#+end_src
+
+As you can see, there's a lot less repetition, when compared with the
+=global-set-key= approach.  However, this comes at a price of
+generating 5 extra commands. As a bonus, you can use =:pre= and
+=:post= to amend these wrappers.
+
+**** =:foreign-keys=

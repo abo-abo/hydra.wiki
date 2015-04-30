@@ -3,6 +3,7 @@
 * [[Basics]]
 * [[defcustom]]
 * [[Hydra-Colors]]
+* [[internals]]
 * [[Nesting-Hydras]]
 
 # Example hydras
@@ -27,4 +28,3 @@
 * [[Smartparens]]
 * [[Twittering]]
 * [[YASnippet]]
-

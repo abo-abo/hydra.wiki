@@ -1,7 +1,7 @@
 # Hydra docs
 
 * [[Basics]]
-* [[Custom-Parameters]]
+* [[defcustom]]
 * [[Hydra-Colors]]
 * [[Nesting-Hydras]]
 

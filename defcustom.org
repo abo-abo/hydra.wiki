@@ -1,9 +1,10 @@
-This page includes a summary for each `defcustom` in hydra.el.
+This page includes a summary for each =defcustom=.
 
+** =hydra-is-helpful=
 
-** More help (=hydra-is-helpful=)
+*More Help*
 
-Hydras can be helpful if
+Hydras can be helpful with:
 
 #+begin_src elisp
 (setq hydra-is-helpful t)
@@ -23,7 +24,9 @@ can even add comments to the heads like this:
 With this, you'll see =zoom: [g]: in, [l]: out.= in your echo area,
 once the zoom Hydra becomes active.
 
-** Dedicated window for Hydra hints (=hydra-lv=)
+** =hydra-lv=
+
+*Dedicated window for Hydra hints*
 
 #+begin_src elisp
 (setq hydra-lv t)
@@ -37,7 +40,10 @@ hints. This has the advantage that you can immediately see any
 longer uses =message= to display the hint. You can still have the old
 behavior by setting =hydra-lv= to nil.
 
-** Use a fancy separator between =*LV*= and the Echo Area (=lv-use-separator=)
+** =lv-use-separator=
+
+*Use a fancy separator between =LV= and the Echo Area*
+
 
 #+begin_src elisp
 (setq lv-use-separator t)
@@ -47,7 +53,9 @@ Off by default.
 
 When non-nil, draw a line between the =*LV*= window and the Echo Area.
 
-** Re-throw caught errors in =defhydra= ( =hydra-verbose= )
+** =hydra-verbose=
+
+*Re-throw errors caught in =defhydra=*
 
 #+begin_src elisp
 (setq hydra-verbose t)

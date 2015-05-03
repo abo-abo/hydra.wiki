@@ -42,7 +42,6 @@ It is either:
 - A string with a leading newline: Ruby-style interpolation is used.
 - A function call to either =hydra--table=, =concat=, or =format=: this call will be re-evaluated
 each time the docstring is re-displayed.
-
 ** =BODY=
 
 =BODY= is a list =(BODY-MAP BODY-KEY &rest BODY-PLIST)=.
@@ -92,7 +91,6 @@ Basically, you just need to know what types of keys are available, and
 what are the acceptable values for each key.
 
 **** =:exit=
-
 The =:exit= key is inherited by every head (they can override it) and
 influences what will happen after executing head's command:
 
@@ -147,3 +145,136 @@ generating 5 extra commands. As a bonus, you can use =:pre= and
 =:post= to amend these wrappers.
 
 **** =:foreign-keys=
+It decides what to do when a key is pressed that doesn't belong to any
+head:
+
+It can take the following values:
+
+- =:foreign-keys nil= (the default) means that the hydra state will
+  stop and the foreign key will do whatever it was supposed to do if
+  there was no hydra state.
+- =:foreign-keys warn= will not stop the hydra state, but instead will
+  issue a warning /without/ running the foreign key.
+- =:foreign-keys run= will not stop the hydra state, and try to run
+  the foreign key.
+
+**** =:color=
+The =:color= key is a shortcut. It aggregates =:exit= and
+=:foreign-keys= in the following way:
+
+| color    | toggle                     |
+|----------+----------------------------|
+| red      |                            |
+| blue     | :exit t                    |
+| amaranth | :foreign-keys warn         |
+| teal     | :foreign-keys warn :exit t |
+| pink     | :foreign-keys run          |
+
+It's also a trick to make you instantly aware of the current hydra
+keys that you're about to press: the keys will be highlighted with the
+appropriate color.
+
+**** =:timeout=
+The =:timeout= key starts a timer for the corresponding amount of
+seconds that disables the hydra.  Calling any head will refresh the
+timer.
+
+**** =:hint=
+The =:hint= key is inherited by every head (they can override it).
+One value that makes sense is =:hint nil=.
+
+**** =:bind=
+The =:bind= key can be a lambda to be used to bind each head.  This is
+quite advanced and rarely used, you're not likely to need it.  But if
+you would like to bind your heads with e.g. =bind-key= instead of
+=define-key= you can use this option.
+
+The =:bind= key can be overridden by each head. This is useful if you
+want to have a few heads that are not bound outside the hydra.
+
+Example:
+#+begin_src elisp
+(defhydra hydra-zoom (global-map "<f2>")
+  "zoom"
+  ("g" text-scale-increase "in")
+  ("l" text-scale-decrease "out")
+  ("r" (text-scale-set 0) "reset" :bind nil)
+  ("0" (text-scale-set 0) :bind nil :exit t)
+  ("1" (text-scale-set 0) nil :bind nil :exit t))
+#+end_src
+
+Here, I want to bind ~<f2> g~ and ~<f2> l~ in the global map, but not
+e.g. ~<f2> r~ or ~<f2> 0~.
+
+**** =:idle=
+This key can delay the appearance of the hint.
+
+Example:
+#+begin_src elisp
+(defhydra hydra-toggle (:color blue :idle 1.5)
+  "
+_a_ abbrev-mode:       %`abbrev-mode
+_d_ debug-on-error:    %`debug-on-error
+_f_ auto-fill-mode:    %`auto-fill-function
+_t_ truncate-lines:    %`truncate-lines
+_w_ whitespace-mode:   %`whitespace-mode
+
+"
+  ("a" abbrev-mode nil)
+  ("d" toggle-debug-on-error nil)
+  ("f" auto-fill-mode nil)
+  ("t" toggle-truncate-lines nil)
+  ("w" whitespace-mode nil)
+  ("q" nil "quit"))
+(global-set-key (kbd "C-c t") 'hydra-toggle/body)
+#+end_src
+
+When you call =hydra-toggle/body= with ~C-c t~, the hint will be shown
+not immediately like usual, but after 1.5 seconds delay. If you
+remember what you want to do, e.g. enable =debug-on-error=, just press
+~C-c td~ and the hydra will exit without the hint ever being
+displayed. But if you get lost after ~C-c t~, you can just wait a bit
+and get the hint.
+
+** =HEADS=
+
+Each head has the format: =(KEY CMD &optional HINT &rest HEAD-PLIST)=.
+
+For the head =("g" text-scale-increase "in")=:
+- =KEY= is ="g"=.
+- =CMD= is =text-scale-increase=.
+- =HINT= is ="in"=.
+- =HEAD-PLIST= is =nil=.
+
+*** =KEY=
+=KEY= is a string that can be passed to =kbd=. It is combined with =BODY-MAP=.
+
+*** =CMD=
+=CMD= can be:
+
+- a command name, like =text-scale-increase=.
+- a lambda
+- =nil=, which exits the Hydra.
+- a single sexp, which will be wrapped in an iteractive lambda.
+
+Example:
+#+begin_src elisp
+(defhydra hydra-launcher (:color blue)
+   "Launch"
+   ("h" man "man")
+   ("r" (browse-url "http://www.reddit.com/r/emacs/") "reddit")
+   ("w" (browse-url "http://www.emacswiki.org/") "emacswiki")
+   ("s" shell "shell")
+   ("q" nil "cancel"))
+#+end_src
+
+*** =HINT=
+=HINT= is a string or =nil=. Use =nil= if you don't want the head to
+show up in the Hydra hint.
+
+*** =HEAD-PLIST=
+Here's a list of body keys that can be overridden in each head:
+
+- =:exit=
+- =:color= (only the =:exit= portion, not the =:foreign-keys= portion)
+- =:bind=

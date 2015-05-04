@@ -175,3 +175,30 @@ Complete code is below:
 
 (global-set-key (kbd "C-x o") 'hydra-occur-dwim/body)
 ```
+
+## Apropos
+
+Emacs ships with many useful "Apropos" commands that [let you search for patterns](https://www.gnu.org/software/emacs/manual/html_node/emacs/Apropos.html). If you want to get into the habit of using these commands more often, the following Hydras might help:
+
+```lisp
+(defhydra hydra-apropos (:color blue)
+  "Apropos"
+  ("a" apropos "apropos")
+  ("c" apropos-command "cmd")
+  ("d" apropos-documentation "doc")
+  ("e" apropos-value "val")
+  ("l" apropos-library "lib")
+  ("o" apropos-user-option "option")
+  ("u" apropos-user-option "option")
+  ("v" apropos-variable "var")
+  ("i" info-apropos "info")
+  ("t" tags-apropos "tags")
+  ("z" hydra-customize-apropos/body "customize"))
+
+(defhydra hydra-customize-apropos (:color blue)
+  "Apropos (customize)"
+  ("a" customize-apropos "apropos")
+  ("f" customize-apropos-faces "faces")
+  ("g" customize-apropos-groups "groups")
+  ("o" customize-apropos-options "options"))
+```

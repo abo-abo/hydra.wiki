@@ -1,5 +1,3 @@
-# multiple-cursors
-
 ```elisp
 (defhydra multiple-cursors-hydra (:hint nil)
   "

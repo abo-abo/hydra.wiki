@@ -1,0 +1,25 @@
+
+This is a very basic hydra that pools commands related to org clock. I used to have difficulties remembering them and their key bindings. I keep track of *w*ork time, so I bind this to =C-c w=. Now mnemonic for =C-c w c= is "Emacs, run personal command work continue"
+
+Since org mode comes with a great set of info pages, I link to the relevant one from the hydra. Using a question mark in parenthesis in the document string header is the first attempt to standardise this feature in hydras. I'd like see other hydras to start linking to more detailed documentation, too.
+
+#+BEGIN_SRC emacs-lisp
+     (bind-key "C-c w" 'hydra-org-clock/body)
+     (defhydra hydra-org-clock (:color blue :hint nil)
+       "
+    Clock   In/out^     ^Edit^   ^Summary     (_?_)
+    -----------------------------------------
+            _i_n         _e_dit   _g_oto entry
+            _c_ontinue   _q_uit   _d_isplay
+            _o_ut        ^ ^      _r_eport
+          "
+       ("i" org-clock-in)
+       ("o" org-clock-out)
+       ("c" org-clock-in-last)
+       ("e" org-clock-modify-effort-estimate)
+       ("q" org-clock-cancel)
+       ("g" org-clock-goto)
+       ("d" org-clock-display)
+       ("r" org-clock-report)
+       ("?" (org-info "Clocking commands")))
+#+END_SRC

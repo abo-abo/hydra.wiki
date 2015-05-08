@@ -14,6 +14,7 @@
 * [[Rectangle-Operations]]
 * [[Switch-to-buffer]]
 * [[Unicode-input]]
+* [[Org-clock]]
 
 ## Emacs Plugins
 * [[Breadcrumb]]

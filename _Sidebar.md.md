@@ -23,6 +23,7 @@
 * [[Helm]]
 * [[Helm (2)|Helm-2]]
 * [[Markdown-mode]]
+* [[multiple-cursors]]
 * [[PDF-Tools]]
 * [[Projectile]]
 * [[Projectile & Fixmee|Projectile-&-Fixmee]]

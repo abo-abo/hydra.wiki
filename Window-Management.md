@@ -27,6 +27,7 @@ Frames: _f_rame new  _df_ delete
   ("v" split-window-right)
   ("x" split-window-below)
   ;("t" transpose-frame "'")
+  ;; winner-mode must be enabled
   ("u" winner-undo)
   ("r" winner-redo) ;;Fixme, not working?
   ("o" delete-other-windows :exit t)

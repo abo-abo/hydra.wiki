@@ -30,3 +30,4 @@
 * [[Smartparens]]
 * [[Twittering]]
 * [[YASnippet]]
+* [[Origami code folding]]

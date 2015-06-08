@@ -24,7 +24,7 @@ delimiters.
 (defhydra hydra-page (ctl-x-map "" :pre (widen))
   "page"
   ("]" forward-page "next")
-  ("&#91;" backward-page "prev")
+  ("[" backward-page "prev")
   ("n" narrow-to-page "narrow" :bind nil :exit t))
 ```
 

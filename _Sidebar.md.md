@@ -5,6 +5,7 @@
 * [[Hydra-Colors]]
 * [[internals]]
 * [[Nesting-Hydras]]
+* [[Conditional-Hydra]]
 
 # Example hydras
 ## Emacs

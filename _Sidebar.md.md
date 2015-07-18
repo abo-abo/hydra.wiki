@@ -16,6 +16,7 @@
 * [[Switch-to-buffer]]
 * [[Unicode-input]]
 * [[Org-clock]]
+* [emacspeak-muggles](https://github.com/tvraman/emacspeak/blob/master/lisp/emacspeak-muggles.el)
 
 ## Emacs Plugins
 * [[Breadcrumb]]

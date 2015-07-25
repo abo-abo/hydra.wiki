@@ -15,6 +15,28 @@ Repeatable yank(-pop) command, with an option to switch to a list view using `he
 (global-set-key (kbd "C-y") #'hydra-yank-pop/yank)
 ```
 
+### Movement
+
+For many Emacs users, basic movement commands are [the most frequently used](http://ergoemacs.org/emacs/command-frequency.html)! Set up a movement group that means we don't need to hold the control key. 
+
+```lisp
+(global-set-key
+ (kbd "C-n")
+ (defhydra hydra-move
+   (:body-pre (next-line))
+   "move"
+   ("n" next-line)
+   ("p" previous-line)
+   ("f" forward-char)
+   ("b" backward-char)
+   ("a" beginning-of-line)
+   ("e" move-end-of-line)
+   ("v" scroll-up-command)
+   ;; Converting M-v to V here by analogy.
+   ("V" scroll-down-command)
+   ("l" recenter-top-bottom)))
+```
+
 ### Page Navigation
 
 Repeatable page navigation commands, handy for large files with page

@@ -175,7 +175,7 @@ Complete code is below:
 ;; See hydra-occur-dwim for more options.
 (defadvice occur-mode-goto-occurrence (after occur-mode-goto-occurrence-advice activate)
   (other-window 1)
-  (hydra-occur/body))
+  (hydra-occur-dwim/body))
 
 ;; Focus on *Occur* window right away.
 (add-hook 'occur-hook (lambda () (other-window 1)))

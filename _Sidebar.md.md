@@ -18,6 +18,7 @@
 * [[Org-clock]]
 * [emacspeak-muggles](https://github.com/tvraman/emacspeak/blob/master/lisp/emacspeak-muggles.el)
 * [[Compilation]]
+* [[Info]]
 
 ## Emacs Plugins
 * [[Breadcrumb]]

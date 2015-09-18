@@ -72,4 +72,4 @@ Info-mode:
 ```
 
 # Preview
-![hydra-info](http://i.imgur.com/P8MK6s8.png)
+![hydra-info](images/hydra-info.png)

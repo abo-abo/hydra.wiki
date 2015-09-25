@@ -224,3 +224,19 @@ Emacs ships with many useful "Apropos" commands that [let you search for pattern
   ("g" customize-apropos-groups "groups")
   ("o" customize-apropos-options "options"))
 ```
+### Transpose
+Many transpose options collected so they're easily accessible.
+```lisp
+    (global-set-key (kbd "C-c m")
+    (defhydra hydra-transpose (:color red)
+    "Transpose"
+     ("c" transpose-chars "characters")
+     ("w" transpose-words "words")
+     ("o" org-transpose-words "Org mode words")
+     ("l" transpose-lines "lines")
+     ("s" transpose-sentences "sentences")
+     ("e" org-transpose-elements "Org mode elements")
+     ("p" transpose-paragraphs "paragraphs")
+     ("t" org-table-transpose-table-at-point "Org mode table")
+     ("q" nil "cancel" :color blue)))
+```

@@ -1,12 +1,12 @@
 ### Org mode links
 
-Modify or remove Org mode links.
+Modify or remove Org mode links.  The unlinkify function was posted to the Org mode mailing list by John Kitchin and was modified following a suggestion from Nicolas Goaziou.
 
 ```lisp
 (add-to-list 'load-path "path/to/org-link-edit/")
 (require 'org-link-edit)
 (defun jk/unlinkify ()
-  "Replace an org-link with the description, or if this absent, the path."
+  "Replace an org-link with the description, or if this is absent, the path."
   (interactive)
   (let ((eop (org-element-context)))
     (when (eq 'link (car eop))

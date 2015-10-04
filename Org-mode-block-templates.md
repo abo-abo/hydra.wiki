@@ -59,3 +59,24 @@ _h_tml    ^ ^         ^ ^             _A_SCII:
          (hydra-org-template/body)
        (self-insert-command 1))))
 ```
+
+If we want to be able to wrap the selected region with a block template we can define `hot-expand` and the binding like this instead which will cut and insert the active region after the template is inserted:
+```cl
+(defun hot-expand (str)
+  "Expand org template."
+  (let (text)
+    (when (region-active-p)
+      (progn
+        (setq text (buffer-substring (region-beginning) (region-end)))
+        (delete-region (region-beginning) (region-end))))
+    (insert str)
+    (org-try-structure-completion)
+    (when text (insert text))))
+
+
+(define-key org-mode-map "<"
+  (lambda () (interactive)
+    (if (or (region-active-p) (looking-back "^"))
+        (hydra-org-template/body)
+      (self-insert-command 1))))
+```

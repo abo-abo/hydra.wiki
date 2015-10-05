@@ -20,6 +20,7 @@
 * [[Compilation]]
 * [[Info]]
 * [[Org mode links]]
+* [[Flycheck]]
 
 ## Emacs Plugins
 * [[Breadcrumb]]

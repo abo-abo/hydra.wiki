@@ -310,6 +310,49 @@ Example:
 =HINT= is a string or =nil=. Use =nil= if you don't want the head to
 show up in the Hydra hint.
 
+As of version 0.14.0, the hint can also be a sexp.
+Here's a simple, although not so useful example:
+
+#+begin_src elisp
+(defhydra hydra-test (:columns 2)
+  "Test."
+  ("j" next-line (format-time-string "%H:%M:%S" (current-time)))
+  ("k" previous-line (format-time-string "%H:%M:%S" (current-time)))
+  ("h" backward-char (format-time-string "%H:%M:%S" (current-time)))
+  ("l" forward-char (format-time-string "%H:%M:%S" (current-time))))
+#+end_src
+
+Calling any head will cause the docstring to re-display, so the
+up-to-date time will be displayed next to each key.
+
+Note though that a function isn't currently acceptable, exactly a sexp is needed.
+So if you wanted to call a function, you should use this:
+
+#+begin_src elisp
+(defun ctime ()
+  (format-time-string "%H:%M:%S" (current-time)))
+
+(defhydra hydra-test (:columns 2)
+  "Test."
+  ("j" next-line (ctime))
+  ("k" previous-line (ctime))
+  ("h" backward-char (ctime))
+  ("l" forward-char (ctime)))
+#+end_src
+
+You could also do it like this, which shows off the flexibility:
+#+begin_src elisp
+(defun dtime (time)
+  (format-time-string "%H:%M:%S" time))
+
+(defhydra hydra-test (:columns 2)
+  "Test."
+  ("j" next-line (dtime (current-time)))
+  ("k" previous-line (dtime (current-time)))
+  ("h" backward-char (dtime (current-time)))
+  ("l" forward-char (dtime (current-time))))
+#+end_src
+
 *** =HEAD-PLIST=
 Here's a list of body keys that can be overridden in each head:
 

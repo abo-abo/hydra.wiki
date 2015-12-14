@@ -1,5 +1,6 @@
 # Hydra docs
 
+* [[Binding-Styles]]
 * [[Basics]]
 * [[defcustom]]
 * [[Hydra-Colors]]

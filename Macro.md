@@ -1,3 +1,4 @@
+``` 
 (defhydra hydra-macro (:hint nil :color pink :pre 
                              (when defining-kbd-macro
                                  (kmacro-end-macro 1)))
@@ -32,3 +33,4 @@
   ("'" kmacro-edit-macro)
   ("," edit-kbd-macro)
   ("q" nil :color blue))
+``` 

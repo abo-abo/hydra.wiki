@@ -22,6 +22,7 @@
 * [[Info]]
 * [[Org mode links]]
 * [[Flycheck]]
+* [[Macro]]
 
 ## Emacs Plugins
 * [[Breadcrumb]]

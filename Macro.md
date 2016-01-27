@@ -7,15 +7,15 @@
 ╭─────────────────────────────────────────────────────────────────────────╯
      ^_i_^           [_e_] execute    [_n_] insert    [_b_] name      [_'_] previous
      ^^↑^^           [_d_] delete     [_t_] set       [_K_] key       [_,_] last
- _j_ ←   → _k_       [_o_] edit       [_a_] add       [_x_] register     
+ _j_ ←   → _l_       [_o_] edit       [_a_] add       [_x_] register     
      ^^↓^^           [_r_] region     [_f_] format    [_B_] defun
-     ^_l_^           [_m_] step
+     ^_k_^           [_m_] step
     ^^   ^^          [_s_] swap
 "
   ("j" kmacro-start-macro :color blue)
-  ("k" kmacro-end-or-call-macro-repeat)
+  ("l" kmacro-end-or-call-macro-repeat)
   ("i" kmacro-cycle-ring-previous)
-  ("l" kmacro-cycle-ring-next)
+  ("k" kmacro-cycle-ring-next)
   ("r" apply-macro-to-region-lines)
   ("d" kmacro-delete-ring-head)
   ("e" kmacro-end-or-call-macro-repeat)

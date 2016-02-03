@@ -6,7 +6,7 @@ Additionally, the hydra body can have one of five colors (amaranth, teal, pink, 
 that (1) determines the default color of all the heads; and (2) determines
 what happens when a key that is not associated to a head is pressed.
 The following table inspired by @kaushalmodi summarizes the effects of the different colors.
-
+```
 |----------+-----------+-----------------------+-----------------|
 | Body     | Head      | Executing NON-HEADS   | Executing HEADS |
 | Color    | Inherited |                       |                 |
@@ -18,6 +18,7 @@ The following table inspired by @kaushalmodi summarizes the effects of the diffe
 | red      | red       | Allow and Quit        | Continue        |
 | blue     | blue      | Allow and Quit        | Quit            |
 |----------+-----------+-----------------------+-----------------|
+```
 
 So for example, calling a red head will not vanquish the hydra,
 while calling a blue head will.

@@ -1,9 +1,40 @@
 ## Colorful Hydras
 
-Hydra's heads all have a color associated with them:
+Each hydra head has a certain associated color, red or blue, that determines
+whether or not the hydra will continue after the header is called (red being continue, blue being stop).
+Additionally, the hydra body can have one of five colors (amaranth, teal, pink, red, blue)
+that (1) determines the default color of all the heads; and (2) determines
+what happens when a key that is not associated to a head is pressed.
+The following table inspired by @kaushalmodi summarizes the effects of the different colors.
 
-- *red* (default) means the calling this head will not vanquish the Hydra
-- *blue* means that the Hydra will be vanquished after calling this head
+|----------+-----------+-----------------------+-----------------|
+| Body     | Head      | Executing NON-HEADS   | Executing HEADS |
+| Color    | Inherited |                       |                 |
+|          | Color     |                       |                 |
+|----------+-----------+-----------------------+-----------------|
+| amaranth | red       | Disallow and Continue | Continue        |
+| teal     | blue      | Disallow and Continue | Quit            |
+| pink     | red       | Allow and Continue    | Continue        |
+| red      | red       | Allow and Quit        | Continue        |
+| blue     | blue      | Allow and Quit        | Quit            |
+|----------+-----------+-----------------------+-----------------|
+
+So for example, calling a red head will not vanquish the hydra,
+while calling a blue head will.
+
+The third column, "executing non-heads", determines what happens
+when the users presses a key that is not associated to any head.
+The hydra can then either disallow this key press (i.e., the key press
+is blocked and nothing happens) or allow it (the command bound to the key according
+to the normal non-Hydra key bindings is executed),
+and additionally,
+the hydra can either quit or continue.
+
+As is clear from this description,
+a header can only be red or blue:
+the other 3 colors determine what happens when a key *not* belonging to a header is pressed.
+
+### Examples
 
 In all the older examples, all heads are red by default. You can specify blue heads like this:
 
@@ -89,3 +120,7 @@ bindings is less than the cost of accidentally exiting a red Hydra by pressing t
 Note that it does not make sense to define a single amaranth head, so this color can only be
 assigned to the body. An amaranth body will always have some amaranth heads and some blue heads
 (otherwise, it's impossible to exit), no reds.
+
+
+## More info
+http://oremacs.com/2015/02/19/hydra-colors-reloaded/

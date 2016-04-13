@@ -20,4 +20,10 @@
   ("q" nil))
 ```
 
-It would be a nice addition, if you could bind `<mouse-1>` to `mc/add-cursor-on-click` to add cursors with the mouse, but that always exited the hydra. Maybe someone else manages to do it.
+You could bind `<mouse-1>` to `mc/add-cursor-on-click` to add cursors with the mouse, but you have to force `<down-mouse-1>` to not exit the hydra. You can also ignore `<drag-mouse-1>` for good effect. You can do so with the following heads:
+
+```elisp
+  ("<mouse-1>" mc/add-cursor-on-click)
+  ("<down-mouse-1>" ignore)
+  ("<drag-mouse-1>" ignore)
+```

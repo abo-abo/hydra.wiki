@@ -23,33 +23,23 @@ _h_tml    ^ ^         ^ ^             _A_SCII:
   ("a" (hot-expand "<a"))
   ("L" (hot-expand "<L"))
   ("i" (hot-expand "<i"))
-  ("e" (progn
-         (hot-expand "<s")
-         (insert "emacs-lisp")
-         (forward-line)))
-  ("p" (progn
-         (hot-expand "<s")
-         (insert "perl")
-         (forward-line)))
-  ("u" (progn
-         (hot-expand "<s")
-         (insert "plantuml :file CHANGE.png")
-         (forward-line)))
+  ("e" (hot-expand "<s" "emacs-lisp"))
+  ("p" (hot-expand "<s" "perl"))
+  ("u" (hot-expand "<s" "plantuml :file CHANGE.png"))
   ("P" (progn
          (insert "#+HEADERS: :results output :exports both :shebang \"#!/usr/bin/env perl\"\n")
-         (hot-expand "<s")
-         (insert "perl")
-         (forward-line)))
+         (hot-expand "<s" "perl"))
   ("I" (hot-expand "<I"))
   ("H" (hot-expand "<H"))
   ("A" (hot-expand "<A"))
   ("<" self-insert-command "ins")
   ("o" nil "quit"))
 
-(defun hot-expand (str)
+(defun hot-expand (str &optional mod)
   "Expand org template."
   (insert str)
-  (org-try-structure-completion))
+  (org-try-structure-completion)
+  (when mod (insert mod) (forward-line)))
 
 ;; I bind it for myself like this:
 
@@ -62,15 +52,15 @@ _h_tml    ^ ^         ^ ^             _A_SCII:
 
 If we want to be able to wrap the selected region with a block template we can define `hot-expand` and the binding like this instead which will cut and insert the active region after the template is inserted:
 ```cl
-(defun hot-expand (str)
+(defun hot-expand (str &optional mod)
   "Expand org template."
   (let (text)
     (when (region-active-p)
-      (progn
-        (setq text (buffer-substring (region-beginning) (region-end)))
-        (delete-region (region-beginning) (region-end))))
+      (setq text (buffer-substring (region-beginning) (region-end)))
+      (delete-region (region-beginning) (region-end)))
     (insert str)
     (org-try-structure-completion)
+    (when mod (insert mod) (forward-line))
     (when text (insert text))))
 
 
@@ -80,3 +70,4 @@ If we want to be able to wrap the selected region with a block template we can d
         (hydra-org-template/body)
       (self-insert-command 1))))
 ```
+

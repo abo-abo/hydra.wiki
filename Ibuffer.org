@@ -32,6 +32,7 @@ This hydra mostly helps with keeping all those keys straight by utilizing [[Nest
     ("s" hydra-ibuffer-sort/body :color blue)
     ("/" hydra-ibuffer-filter/body :color blue)
 
+    ("o" ibuffer-visit-buffer-other-window "other window" :color blue)
     ("q" ibuffer-quit "quit ibuffer" :color blue)
     ("." nil "toggle hydra" :color blue))
 

@@ -84,12 +84,13 @@ This hydra mostly helps with keeping all those keys straight by utilizing [[Nest
     ("m" ibuffer-do-sort-by-major-mode "mode")
     ("b" hydra-ibuffer-main/body "back" :color blue))
 
-  (defhydra hydra-ibuffer-filter (:color amaranth :columns 4
-                                  :exit nil)
+  (defhydra hydra-ibuffer-filter (:color amaranth :columns 4)
     "Filter"
     ("m" ibuffer-filter-by-used-mode "mode")
+    ("M" ibuffer-filter-by-derived-mode "derived mode")
     ("n" ibuffer-filter-by-name "name")
     ("c" ibuffer-filter-by-content "content")
+    ("e" ibuffer-filter-by-predicate "predicate")
     ("f" ibuffer-filter-by-filename "filename")
     (">" ibuffer-filter-by-size-gt "size")
     ("<" ibuffer-filter-by-size-lt "size")

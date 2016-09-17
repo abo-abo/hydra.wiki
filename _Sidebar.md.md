@@ -40,3 +40,4 @@
 * [[Twittering]]
 * [[YASnippet]]
 * [[Origami code folding]]
+* [[hydra ivy replacement]]

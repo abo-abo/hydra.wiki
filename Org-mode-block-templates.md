@@ -28,7 +28,7 @@ _h_tml    ^ ^         ^ ^             _A_SCII:
   ("u" (hot-expand "<s" "plantuml :file CHANGE.png"))
   ("P" (progn
          (insert "#+HEADERS: :results output :exports both :shebang \"#!/usr/bin/env perl\"\n")
-         (hot-expand "<s" "perl"))
+         (hot-expand "<s" "perl")))
   ("I" (hot-expand "<I"))
   ("H" (hot-expand "<H"))
   ("A" (hot-expand "<A"))

@@ -16,7 +16,7 @@
 * [[Rectangle-Operations]]
 * [[Switch-to-buffer]]
 * [[Unicode-input]]
-* [[Org-clock]]
+* [[Org-clock-and-timers]]
 * [emacspeak-muggles](https://github.com/tvraman/emacspeak/blob/master/lisp/emacspeak-muggles.el)
 * [[Compilation]]
 * [[Info]]

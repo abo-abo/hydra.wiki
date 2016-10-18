@@ -60,9 +60,14 @@ _s-f_: file            _a_: ag                _i_: Ibuffer           _c_: cache 
  allows for visually pleasing aligned text in the hydra code as well as in the rendered hint
  window.*
 
+### Outcome
+![hydra-projectile](http://i.imgur.com/zmVyRmn.png)
+
+### Alternative
+
 There's an alternative syntax for adding entries to the hydra buffer. You can specify columns and let hydra automagically align them.
 
-```
+```el
 (defhydra hydra-projectile (:color teal
 			    :columns 4)
   "Projectile"
@@ -81,6 +86,3 @@ There's an alternative syntax for adding entries to the hydra buffer. You can sp
   ("k"   projectile-kill-buffers             "Kill Buffers")
   ("q"   nil "Cancel" :color blue))
 ```
-
-### Outcome
-![hydra-projectile](http://i.imgur.com/zmVyRmn.png)

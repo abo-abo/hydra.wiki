@@ -60,5 +60,27 @@ _s-f_: file            _a_: ag                _i_: Ibuffer           _c_: cache 
  allows for visually pleasing aligned text in the hydra code as well as in the rendered hint
  window.*
 
+There's an alternative syntax for adding entries to the hydra buffer. You can specify columns and let hydra automagically align them.
+
+```
+(defhydra hydra-projectile (:color teal
+			    :columns 4)
+  "Projectile"
+  ("f"   projectile-find-file                "Find File")
+  ("r"   projectile-recentf                  "Recent Files")
+  ("z"   projectile-cache-current-file       "Cache Current File")
+  ("x"   projectile-remove-known-project     "Remove Known Project")
+  
+  ("d"   projectile-find-dir                 "Find Directory")
+  ("b"   projectile-switch-to-buffer         "Switch to Buffer")
+  ("c"   projectile-invalidate-cache         "Clear Cache")
+  ("X"   projectile-cleanup-known-projects   "Cleanup Known Projects")
+  
+  ("o"   projectile-multi-occur              "Multi Occur")
+  ("s"   projectile-switch-project           "Switch Project")
+  ("k"   projectile-kill-buffers             "Kill Buffers")
+  ("q"   nil "Cancel" :color blue))
+```
+
 ### Outcome
 ![hydra-projectile](http://i.imgur.com/zmVyRmn.png)

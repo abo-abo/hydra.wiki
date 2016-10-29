@@ -17,7 +17,7 @@ Repeatable yank(-pop) command, with an option to switch to a list view using `he
 
 ### Movement
 
-For many Emacs users, basic movement commands are [the most frequently used](http://ergoemacs.org/emacs/command-frequency.html)! Set up a movement group that means we don't need to hold the control key. 
+For many Emacs users, basic movement commands are [the most frequently used](http://ergoemacs.org/emacs/command-frequency.html)! Set up a movement group that means we don't need to hold the control key.
 
 ```lisp
 (global-set-key
@@ -95,7 +95,10 @@ type "xf" you can hit the <kbd>x</kbd>, wait a moment, and then proceed.
 ```lisp
 (defun x-hydra-pre ()
   (insert "x")
-  (hydra-timeout 0.5))
+  (let ((timer (timer-create)))
+    (timer-set-time timer (timer-relative-time (current-time) 0.5))
+    (timer-set-function timer 'hydra-keyboard-quit)
+    (timer-activate timer)))
 
 (defhydra x-hydra (:body-pre x-hydra-pre
                    :color blue
@@ -147,7 +150,7 @@ _d_: subtree
 
 ### Occur
 This Hydra coupled by the saner occur defined [here](http://oremacs.com/2015/01/26/occur-dwim/) as well as some other customization allows:
-* searching for the regexp 
+* searching for the regexp
 * navigating matches without leaving the occur buffer
 * navigating using simple key strokes
 * hiding the occur buffer

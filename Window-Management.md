@@ -108,3 +108,6 @@ _SPC_ cancel	_o_nly this   	_d_elete
    ("SPC" nil)
    )
 ```
+
+# Window moving with hydra and ace-window
+You can use ace-window to jumping between windows and hydra for everything else. Look ace-window wiki page: [ace-window](https://github.com/abo-abo/ace-window/wiki)

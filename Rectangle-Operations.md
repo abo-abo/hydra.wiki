@@ -44,7 +44,7 @@ _h_   _l_     _y_ank        _t_ype       _e_xchange-point          /,`.-'`'   ._
   ("j" rectangle-next-line)
   ("h" rectangle-backward-char)
   ("l" rectangle-forward-char)
-  ("k" kill-rectangle)                    ;; C-x r k
+  ("d" kill-rectangle)                    ;; C-x r k
   ("y" yank-rectangle)                    ;; C-x r y
   ("w" copy-rectangle-as-kill)            ;; C-x r M-w
   ("o" open-rectangle)                    ;; C-x r o

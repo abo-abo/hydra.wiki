@@ -44,14 +44,14 @@ _a_   _f_     _y_ank        _t_ype       _e_xchange-point          /,`.-'`'   ._
   ("d" rectangle-next-line)
   ("a" rectangle-backward-char)
   ("f" rectangle-forward-char)
-  ("k" kill-rectangle)                   ;; C-x r k
-  ("y" yank-rectangle)                   ;; C-x r y
-  ("w" copy-rectangle-as-kill)           ;; C-x r M-w
-  ("o" open-rectangle)                   ;; C-x r o
-  ("t" string-rectangle)                 ;; C-x r t
-  ("c" clear-rectangle)                  ;; C-x r c
-  ("e" rectange-exchange-point-and-mark) ;; C-x C-x
-  ("N" rectangle-number-lines)           ;; C-x r N
+  ("k" kill-rectangle)                    ;; C-x r k
+  ("y" yank-rectangle)                    ;; C-x r y
+  ("w" copy-rectangle-as-kill)            ;; C-x r M-w
+  ("o" open-rectangle)                    ;; C-x r o
+  ("t" string-rectangle)                  ;; C-x r t
+  ("c" clear-rectangle)                   ;; C-x r c
+  ("e" rectangle-exchange-point-and-mark) ;; C-x C-x
+  ("N" rectangle-number-lines)            ;; C-x r N
   ("r" (if (region-active-p)
            (deactivate-mark)
          (rectangle-mark-mode 1)))

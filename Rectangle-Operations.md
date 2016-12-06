@@ -40,10 +40,10 @@ _a_   _f_     _y_ank        _t_ype       _e_xchange-point          /,`.-'`'   ._
   ^_d_^       _k_ill        _c_lear      _r_eset-region-mark      |,4-  ) )_   .;.(  `'-'
 ^^^^          _u_ndo        _g_ quit     ^ ^                     '---''(_/._)-'(_\_)
 "
-  ("s" rectangle-previous-line)    ;; k
-  ("d" rectangle-next-line)        ;; j
-  ("a" rectangle-backward-char)    ;; h
-  ("f" rectangle-forward-char)     ;; l
+  ("s" rectangle-previous-line)
+  ("d" rectangle-next-line)
+  ("a" rectangle-backward-char)
+  ("f" rectangle-forward-char)
   ("k" kill-rectangle)                   ;; C-x r k
   ("y" yank-rectangle)                   ;; C-x r y
   ("w" copy-rectangle-as-kill)           ;; C-x r M-w

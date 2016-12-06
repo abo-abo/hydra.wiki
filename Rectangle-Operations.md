@@ -27,3 +27,34 @@ _h_   _l_   _o_k        _y_ank       /,`.-'`'   ._  \-;;,_
 (global-set-key (kbd "C-x SPC") 'hydra-rectangle/body)
 ```
 ![hydra-rectangle](http://oremacs.com/download/hydra-rectangle.png)
+
+## Rectangle 2
+```
+(defhydra hydra-rectangle (:body-pre (rectangle-mark-mode 1)
+                                     :color pink
+                                     :hint nil
+                                     :post (deactivate-mark))
+  "
+  ^_s_^       _w_ copy      _o_pen       _N_umber-lines            |\\     -,,,--,,_
+_a_   _f_     _y_ank        _t_ype       _e_xchange-point          /,`.-'`'   ._  \-;;,_
+  ^_d_^       _k_ill        _c_lear      _r_eset-region-mark      |,4-  ) )_   .;.(  `'-'
+^^^^          _u_ndo        _g_ quit     ^ ^                     '---''(_/._)-'(_\_)
+"
+  ("s" rectangle-previous-line)    ;; k
+  ("d" rectangle-next-line)        ;; j
+  ("a" rectangle-backward-char)    ;; h
+  ("f" rectangle-forward-char)     ;; l
+  ("k" kill-rectangle)                   ;; C-x r k
+  ("y" yank-rectangle)                   ;; C-x r y
+  ("w" copy-rectangle-as-kill)           ;; C-x r M-w
+  ("o" open-rectangle)                   ;; C-x r o
+  ("t" string-rectangle)                 ;; C-x r t
+  ("c" clear-rectangle)                  ;; C-x r c
+  ("e" rectange-exchange-point-and-mark) ;; C-x C-x
+  ("N" rectangle-number-lines)           ;; C-x r N
+  ("r" (if (region-active-p)
+           (deactivate-mark)
+         (rectangle-mark-mode 1)))
+  ("u" undo nil)
+  ("g" nil))      ;; ok
+```

@@ -35,15 +35,15 @@ _h_   _l_   _o_k        _y_ank       /,`.-'`'   ._  \-;;,_
                                      :hint nil
                                      :post (deactivate-mark))
   "
-  ^_s_^       _w_ copy      _o_pen       _N_umber-lines            |\\     -,,,--,,_
-_a_   _f_     _y_ank        _t_ype       _e_xchange-point          /,`.-'`'   ._  \-;;,_
-  ^_d_^       _k_ill        _c_lear      _r_eset-region-mark      |,4-  ) )_   .;.(  `'-'
+  ^_k_^       _w_ copy      _o_pen       _N_umber-lines            |\\     -,,,--,,_
+_h_   _l_     _y_ank        _t_ype       _e_xchange-point          /,`.-'`'   ._  \-;;,_
+  ^_j_^       _d_ kill      _c_lear      _r_eset-region-mark      |,4-  ) )_   .;.(  `'-'
 ^^^^          _u_ndo        _g_ quit     ^ ^                     '---''(_/._)-'(_\_)
 "
-  ("s" rectangle-previous-line)
-  ("d" rectangle-next-line)
-  ("a" rectangle-backward-char)
-  ("f" rectangle-forward-char)
+  ("k" rectangle-previous-line)
+  ("j" rectangle-next-line)
+  ("h" rectangle-backward-char)
+  ("l" rectangle-forward-char)
   ("k" kill-rectangle)                    ;; C-x r k
   ("y" yank-rectangle)                    ;; C-x r y
   ("w" copy-rectangle-as-kill)            ;; C-x r M-w

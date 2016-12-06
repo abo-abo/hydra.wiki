@@ -1,3 +1,4 @@
+I copied the hydra above. Changed a few of the keys and adjusted the ascii so it doesn't give warnings.
 ```cl
 (defhydra hydra-rectangle (:body-pre (rectangle-mark-mode 1)
                            :color pink

@@ -36,9 +36,9 @@ _h_   _l_   _o_k        _y_ank       /,`.-'`'   ._  \-;;,_
                                      :post (deactivate-mark))
   "
   ^_k_^       _w_ copy      _o_pen       _N_umber-lines            |\\     -,,,--,,_
-_h_   _l_     _y_ank        _t_ype       _e_xchange-point          /,`.-'`'   ._  \-;;,_
+_h_   _l_     _y_ank        _t_ype       _e_xchange-point          /,`.-'`'   ..  \-;;,_
   ^_j_^       _d_ kill      _c_lear      _r_eset-region-mark      |,4-  ) )_   .;.(  `'-'
-^^^^          _u_ndo        _g_ quit     ^ ^                     '---''(_/._)-'(_\_)
+^^^^          _u_ndo        _g_ quit     ^ ^                     '---''(./..)-'(_\_)
 "
   ("k" rectangle-previous-line)
   ("j" rectangle-next-line)

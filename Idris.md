@@ -3,7 +3,7 @@
 - [`idris`](http://www.idris-lang.org/)
 - [`idris-mode`](https://github.com/idris-hackers/idris-mode)
 
-```el
+```lisp
 (defhydra hydra-idris (:color blue :hint nil)
   "
                                                                     ╭───────────┐

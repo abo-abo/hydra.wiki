@@ -8,3 +8,4 @@ You can also explore many hydras [with a github code search](https://github.com/
 * [Projectile](Projectile)
 * [Git-gutter](Git-gutter)
 * [Orgmode](orgmode)
+* [Idris](Idris)

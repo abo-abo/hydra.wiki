@@ -359,3 +359,51 @@ Here's a list of body keys that can be overridden in each head:
 - =:exit=
 - =:color= (only the =:exit= portion, not the =:foreign-keys= portion)
 - =:bind=
+- =:column=
+
+**** =:Column=
+=:Column= is a string that is used to group heads by category. If this property is not defined, the head inherits the category of the previous head. If no previous heads have a category defined then it defaults to nil.
+
+When the hydra is instantiated, a docstring is generated arranging same category heads with non-nil =hints= by columns. Heads without a category are arranged in a line below the table or in a second table if the body property =:columns= have been specified.
+
+Exemple:
+#+begin_src elisp
+(defhydra hydra-window
+                (:color red :hint nil)
+               "
+                               -- WINDOW MENU --
+
+"
+               ("z" ace-window "ace" :color blue :column "1-Switch")
+               ("h" windmove-left "← window")
+               ("j" windmove-down "↓ window")
+               ("k" windmove-up "↑ window")
+               ("l" windmove-right "→ window")
+               ("s" split-window-below "split window" :color blue :column "2-Split Management")
+               ("v" split-window-right "split window vertically" :color blue)
+               ("d" delete-window "delete current window")
+               ("f" follow-mode "toogle follow mode")
+               ("u" winner-undo "undo window conf" :column "3-Undo/Redo")
+               ("r" winner-redo "redo window conf")
+               ("b" balance-windows "balance window height" :column "4-Sizing")
+               ("m" maximize-window "maximize current window")
+               ("M" minimize-window "maximize current window")
+               ("q" nil "quit menu" :color blue :column nil))
+
+#+end_src
+#+BEGIN_EXAMPLE
+                               -- WINDOW MENU --
+
+
+1-Switch    | 2-Split Management         | 3-Undo/Redo         | 4-Sizing
+----------- | -------------------------- | ------------------- | --------------------------
+z: ace      | s: split window            | u: undo window conf | b: balance window height
+h: ← window | v: split window vertically | r: redo window conf | m: maximize current window
+j: ↓ window | d: delete current window   |                     | M: maximize current window
+k: ↑ window | f: toogle follow mode      |                     |
+l: → window |                            |                     |
+[q]: quit menu.
+#+END_EXAMPLE
+
+Its not visible on exemple but heads color are also rendered. 
+In addition, a column name can appear several times on any head. Thus inherited heads comming from =:inherit= are properly merged in case of category match.

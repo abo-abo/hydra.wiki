@@ -72,3 +72,25 @@ and let your Emacs continue loading. The error will be logged to
 When non-nil, re-throw an error instead. Useful if you're in the
 process of writing new Hydras, and want to see the error output after
 e.g. ~C-x C-e~ without having to switch to =*Messages*=.
+
+*** =hydra-look-for-remap=
+
+*When enabled, hydra detects =[remap]= directive and will call the remapped command where applicable*
+
+#+begin_src elisp
+(setq hydra-look-for-remap t)
+#+end_src
+
+Off by default (compatibility setting).
+
+Exemple: 
+
+#+begin_src elisp
+(defhydra hydra-magit (:color blue)
+  "visit"
+  ("RET" magit-visit-thing "visit magit things at point")
+#+end_src
+
+=magit-visit-thing= is a placeholder command that does nothing by default. This command is remapped to the correct one (ie: visit ref, visit diff etc...) according to the current active mode/keymap.
+
+When =hydra-look-for-remap= is =nil=, no matter the current mode, hydra will always call the placeholder which is not very useful. When not =nil=, hydra will respects the =[remap]= and do the expected results.

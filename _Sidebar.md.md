@@ -27,6 +27,7 @@
 
 ## Emacs Plugins
 * [[Breadcrumb]]
+* [[Elpy]]
 * [[fold-dwim]]
 * [[Git-gutter]]
 * [[Helm]]

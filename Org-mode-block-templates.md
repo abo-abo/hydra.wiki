@@ -6,8 +6,6 @@ interactive lisp commands to fill in input and output strings.
 
 Update: Fixed header line placement. Only one hot-expand function definition that ow recognises a selected region. The third  argument to hot-expand is the header line string. Added a key for org-reveal speaker notes elements.
 
-Update2: Define org-revel speaker notes elements more naturally via org-structure-template-alist.
-
 ```cl
   (defhydra hydra-org-template (:color blue :hint nil)
     "
@@ -62,8 +60,9 @@ prepended to the element after the #+HEADERS: tag."
           (hydra-org-template/body)
         (self-insert-command 1))))
 
-  (cl-pushnew
-   '("not" "#+BEGIN_NOTES\n?\n#+END_NOTES")
-   org-structure-template-alist)
+  (eval-after-load "org"
+    '(cl-pushnew
+      '("not" "#+BEGIN_NOTES\n?\n#+END_NOTES")
+      org-structure-template-alist))
 ```
 

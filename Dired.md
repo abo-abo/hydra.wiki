@@ -57,5 +57,5 @@ T - tag prefix
   ("." nil :color blue))
 
 (define-key dired-mode-map "." 'hydra-dired/body)
-
 #+END_SRC
+

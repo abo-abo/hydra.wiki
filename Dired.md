@@ -5,7 +5,6 @@ Still a work in progress but this has helped me navigate and use dired.
 *** Hydra(s):
 
 #+BEGIN_SRC emacs-lisp
-
 (defhydra hydra-dired (:hint nil :color pink)
   "
 _+_ mkdir          _v_iew           _m_ark             _(_ details        _i_nsert-subdir    wdired

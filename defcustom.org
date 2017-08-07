@@ -83,7 +83,7 @@ e.g. ~C-x C-e~ without having to switch to =*Messages*=.
 
 Off by default (compatibility setting).
 
-Exemple: 
+Example: 
 
 #+begin_src elisp
 (defhydra hydra-magit (:color blue)

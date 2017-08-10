@@ -42,13 +42,13 @@ Update: Fixed header line placement. Only one hot-expand function definition tha
 STR is a structure template string recognised by org like <s. MOD is a
 string with additional parameters to add the begin line of the
 structure element. HEADER string includes more parameters that are
-prepended to the element after the #+HEADERS: tag."
+prepended to the element after the #+HEADER: tag."
     (let (text)
       (when (region-active-p)
         (setq text (buffer-substring (region-beginning) (region-end)))
         (delete-region (region-beginning) (region-end))
         (deactivate-mark))
-      (when header (insert "#+HEADERS: " header))
+      (when header (insert "#+HEADER: " header) (forward-line))
       (insert str)
       (org-try-structure-completion)
       (when mod (insert mod) (forward-line))

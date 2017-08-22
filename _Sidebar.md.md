@@ -17,6 +17,7 @@
 * [[Ibuffer]]
 * [[Info]]
 * [[Macro]]
+* [[Org agenda]]
 * [[Org-clock-and-timers]]
 * [[Org-mode-block-templates]]
 * [[Org mode links]]

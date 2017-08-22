@@ -4,8 +4,6 @@ using skeletons, different programming language src blocks can have their own ke
 hydra. The few below are just examples. This approach could be expanded further by adding
 interactive lisp commands to fill in input and output strings.
 
-Update: Fixed header line placement. Only one hot-expand function definition that ow recognises a selected region. The third  argument to hot-expand is the header line string. Added a key for org-reveal speaker notes elements.
-
 ```cl
   (defhydra hydra-org-template (:color blue :hint nil)
     "

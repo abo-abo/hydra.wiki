@@ -243,3 +243,29 @@ Many transpose options collected so they're easily accessible.
      ("t" org-table-transpose-table-at-point "Org mode table")
      ("q" nil "cancel" :color blue)))
 ```
+
+### Ediff
+
+Ediff is a comprehensive visual interface to Unix diff and patch utilities.  See `(info "(ediff) Introduction")` for more information on Ediff.
+
+This is a simple hydra to access most common features: comparing buffers, files, revisions or regions side by side.
+
+```elisp
+(defhydra hydra-ediff (:color blue :hint nil)
+  "
+^Buffers           Files           VC                     Ediff regions
+----------------------------------------------------------------------
+_b_uffers           _f_iles (_=_)       _r_evisions              _l_inewise
+_B_uffers (3-way)   _F_iles (3-way)                          _w_ordwise
+                  _c_urrent file
+"
+  ("b" ediff-buffers)
+  ("B" ediff-buffers3)
+  ("=" ediff-files)
+  ("f" ediff-files)
+  ("F" ediff-files3)
+  ("c" ediff-current-file)
+  ("r" ediff-revision)
+  ("l" ediff-regions-linewise)
+  ("w" ediff-regions-wordwise))
+```

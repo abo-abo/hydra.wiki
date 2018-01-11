@@ -58,3 +58,11 @@ I've extended to above hydra to include org timers. Having two closely related t
        ("t" org-timer-item)
        ("z" (org-info "Timers")))
 #+END_SRC
+
+You can write a similar (pared down) map for using the same functionality from the agenda:
+(defhydra hydra-org-agenda-clock (:color blue :hint nil)
+  ("i" org-agenda-clock-in)
+  ("o" org-agenda-clock-out)
+  ("q" org-agenda-clock-cancel)
+  ("g" org-agenda-clock-goto))
+#+END_SRC

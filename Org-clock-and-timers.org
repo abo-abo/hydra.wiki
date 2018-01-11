@@ -60,6 +60,7 @@ I've extended to above hydra to include org timers. Having two closely related t
 #+END_SRC
 
 You can write a similar (pared down) map for using the same functionality from the agenda:
+#+BEGIN_SRC emacs-lisp
 (defhydra hydra-org-agenda-clock (:color blue :hint nil)
   ("i" org-agenda-clock-in)
   ("o" org-agenda-clock-out)

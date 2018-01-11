@@ -66,4 +66,8 @@ You can write a similar (pared down) map for using the same functionality from t
   ("o" org-agenda-clock-out)
   ("q" org-agenda-clock-cancel)
   ("g" org-agenda-clock-goto))
+
+(bind-keys ("C-c w" . hydra-org-clock/body)
+           :map org-agenda-mode-map
+           ("C-c w" . hydra-org-agenda-clock/body))
 #+END_SRC

@@ -98,17 +98,18 @@ The following accounts for all of the necessary bindings:
  ("|" . mu4e-view-pipe)               	     ; does not seem to be built in any longer
  ("." . hydra-mu4e-headers/body))
 ```
-The my/org-capture-mu4e needs something like the following to work:
+The `my/org-capture-mu4e` function is defined here:
+```
+(defun my/org-capture-mu4e ()
+  (interactive)
+  "Capture a TODO item via email."
+  (org-capture nil "o"))
+```
+and it needs a proper `org-capture-template` bound to `o` to work. Here is an example:
 ```
 (add-to-list
  'org-capture-templates
  '("o" "TODO respond to email"
    entry (file YOUR_TODO_FILE.org)
    "* TODO %^{Description}\n%A\n%?\n"))
-
-;; make a shortcut
-(defun my/org-capture-mu4e ()
-  (interactive)
-  "Capture a TODO item via email."
-  (org-capture nil "o"))
 ```

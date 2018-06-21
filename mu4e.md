@@ -10,7 +10,7 @@ An example org-capture function is included, as noted below.
 (defhydra hydra-mu4e-headers (:color blue :hint nil)
   "
  ^General^   | ^Search^           | _!_: read    | _#_: deferred  | ^Switches^
--^^----------+-^^-----------------| _?_: unread  | _%_: pattern   |-^^----------------
+-^^----------+-^^-----------------| _?_: unread  | _%_: pattern   |-^^------------------
 _n_: next    | _s_: search        | _r_: refile  | _&_: custom    | _O_: sorting
 _p_: prev    | _S_: edit prev qry | _u_: unmk    | _+_: flag      | _P_: threading
 _]_: n unred | _/_: narrow search | _U_: unmk *  | _-_: unflag    | _Q_: full-search

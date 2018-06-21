@@ -83,7 +83,21 @@ _o_: org-cap | _C--_: show less   | _*_: *thing  | _q_: quit hdrs | _j_: jump2ma
 
   ("." nil))
 ```
+The following accounts for all of the necessary bindings:
+```
+(bind-keys
+ :map mu4e-headers-mode-map
 
+ ("{" . mu4e-headers-query-prev)             ; differs from built-in
+ ("}" . mu4e-headers-query-next)             ; differs from built-in
+ ("o" . ek/org-capture-mu4e)                 ; differs from built-in
+
+ ("A" . mu4e-headers-mark-for-action)        ; differs from built-in
+
+ ("`" . mu4e-update-mail-and-index)          ; differs from built-in
+ ("|" . mu4e-view-pipe)               	     ; does not seem to be built in any longer
+ ("." . hydra-mu4e-headers/body))
+```
 The my/org-capture-mu4e needs something like the following to work:
 ```
 (add-to-list

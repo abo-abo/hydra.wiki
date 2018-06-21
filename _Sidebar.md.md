@@ -26,7 +26,6 @@
 * [[Unicode-input]]
 * [emacspeak-muggles](https://github.com/tvraman/emacspeak/blob/master/lisp/emacspeak-muggles.el)
 * [[Window-Management]]
-* [[mu4e]]
 
 ## Emacs Plugins
 * [[Breadcrumb]]
@@ -45,3 +44,4 @@
 * [[Smartparens]]
 * [[Twittering]]
 * [[YASnippet]]
+* [[mu4e]]

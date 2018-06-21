@@ -83,7 +83,7 @@ _o_: org-cap | _C--_: show less   | _*_: *thing  | _q_: quit hdrs | _j_: jump2ma
 
   ("." nil))
 ```
-The following accounts for all of the necessary bindings:
+Ensure that the bindings will be available outside of the hydra:
 ```
 (bind-keys
  :map mu4e-headers-mode-map

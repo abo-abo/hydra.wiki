@@ -31,8 +31,6 @@ _o_: org-cap | _C--_: show less   | _*_: *thing  | _q_: quit hdrs | _j_: jump2ma
   ("C" mu4e-compose-new)
   ("F" mu4e-compose-forward)
   ("o" my/org-capture-mu4e)                  ; differs from built-in
-  ("C-+" mu4e-headers-split-view-grow)
-  ("C--" mu4e-headers-split-view-shrink)
 
   ;; search
   ("s" mu4e-headers-search)
@@ -42,6 +40,8 @@ _o_: org-cap | _C--_: show less   | _*_: *thing  | _q_: quit hdrs | _j_: jump2ma
   ("B" mu4e-headers-search-bookmark-edit)
   ("{" mu4e-headers-query-prev)              ; differs from built-in
   ("}" mu4e-headers-query-next)              ; differs from built-in
+  ("C-+" mu4e-headers-split-view-grow)
+  ("C--" mu4e-headers-split-view-shrink)
 
   ;; mark stuff 
   ("!" mu4e-headers-mark-for-read)

@@ -109,7 +109,9 @@ and it needs a proper `org-capture-template` bound to `o` to work. Here is an ex
 ```
 (add-to-list
  'org-capture-templates
- '("o" "TODO respond to email"
-   entry (file YOUR_TODO_FILE.org)
+ '("o" 
+   "TODO respond to email"
+   entry 
+   (file YOUR_TODO_FILE.org)
    "* TODO %^{Description}\n%A\n%?\n"))
 ```

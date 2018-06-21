@@ -90,7 +90,7 @@ Ensure that the bindings will be available outside of the hydra:
 
  ("{" . mu4e-headers-query-prev)             ; differs from built-in
  ("}" . mu4e-headers-query-next)             ; differs from built-in
- ("o" . ek/org-capture-mu4e)                 ; differs from built-in
+ ("o" . my/org-capture-mu4e)                 ; differs from built-in
 
  ("A" . mu4e-headers-mark-for-action)        ; differs from built-in
 

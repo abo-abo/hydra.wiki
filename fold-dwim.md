@@ -1,6 +1,6 @@
 # Hydra for Fold “Do What I Mean”
 
-This is a simple Hydra for [fold-dwim](https://github.com/emacsmirror/fold-dwim).
+This is a simple Hydra for [fold-dwim](https://github.com/emacsattic/fold-dwim).
 
 ```elisp
 (defhydra hydra-fold (:pre (hs-minor-mode 1))

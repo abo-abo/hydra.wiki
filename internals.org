@@ -387,7 +387,7 @@ Exemple:
                ("r" winner-redo "redo window conf")
                ("b" balance-windows "balance window height" :column "4-Sizing")
                ("m" maximize-window "maximize current window")
-               ("M" minimize-window "maximize current window")
+               ("M" minimize-window "minimize current window")
                ("q" nil "quit menu" :color blue :column nil))
 
 #+end_src
@@ -399,11 +399,11 @@ Exemple:
 ----------- | -------------------------- | ------------------- | --------------------------
 z: ace      | s: split window            | u: undo window conf | b: balance window height
 h: ← window | v: split window vertically | r: redo window conf | m: maximize current window
-j: ↓ window | d: delete current window   |                     | M: maximize current window
+j: ↓ window | d: delete current window   |                     | M: minimize current window
 k: ↑ window | f: toogle follow mode      |                     |
 l: → window |                            |                     |
 [q]: quit menu.
 #+END_EXAMPLE
 
-Its not visible on exemple but heads color are also rendered. 
-In addition, a column name can appear several times on any head. Thus inherited heads comming from =:inherit= are properly merged in case of category match.
+Its not visible on example but heads color are also rendered. 
+In addition, a column name can appear several times on any head. Thus inherited heads coming from =:inherit= are properly merged in case of category match.

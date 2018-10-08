@@ -45,4 +45,4 @@
 * [[Twittering]]
 * [[YASnippet]]
 * [[mu4e]]
-* [[straight]]
+* [[straight.el]]

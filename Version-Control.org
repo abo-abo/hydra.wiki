@@ -1,0 +1,3 @@
+* ~smerge-mode~  :magit:smerge:
+
++ [[https://github.com/alphapapa/unpackaged.el#smerge-mode][smerge-mode hydra with optional Magit support]]

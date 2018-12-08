@@ -6,7 +6,6 @@ You can also explore many hydras [with a GitHub code search](https://github.com/
 * [Window Management](Window-Management)
 * [Helm](Helm)
 * [Projectile](Projectile)
-* [Git-gutter](Git-gutter)
-* [Orgmode](orgmode)
+* [Org mode](orgmode)
 * [Idris](Idris)
 * [Version Control](Version-Control)

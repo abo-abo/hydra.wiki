@@ -25,6 +25,7 @@
 * [[Switch-to-buffer]]
 * [[Unicode-input]]
 * [emacspeak-muggles](https://github.com/tvraman/emacspeak/blob/master/lisp/emacspeak-muggles.el)
+* [[Version-Control]]
 * [[Window-Management]]
 
 ## Emacs Plugins
@@ -32,7 +33,6 @@
 * [[avy]]
 * [[Elpy]]
 * [[fold-dwim]]
-* [[Git-gutter]]
 * [[Helm]]
 * [[Helm (2)|Helm-2]]
 * [[hydra ivy replacement]]

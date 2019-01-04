@@ -36,6 +36,7 @@ interactive lisp commands to fill in input and output strings.
 
   (require 'org-tempo) ; Required from org 9 onwards for old template expansion
   ;; Reset the org-template expnsion system, this is need after upgrading to org 9 for some reason
+  (setq org-structure-template-alist (eval (car (get 'org-structure-template-alist 'standard-value))))
   (defun hot-expand (str &optional mod header)
     "Expand org template.
 

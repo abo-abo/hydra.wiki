@@ -34,6 +34,8 @@ interactive lisp commands to fill in input and output strings.
     ("<" self-insert-command "ins")
     ("o" nil "quit"))
 
+  (require 'org-tempo) ; Required from org 9 onwards for old template expansion
+  ;; Reset the org-template expnsion system, this is need after upgrading to org 9 for some reason
   (defun hot-expand (str &optional mod header)
     "Expand org template.
 
@@ -60,7 +62,7 @@ prepended to the element after the #+HEADER: tag."
 
   (eval-after-load "org"
     '(cl-pushnew
-      '("not" "#+BEGIN_NOTES\n?\n#+END_NOTES")
+    '("not" . "note")
       org-structure-template-alist))
 ```
 

@@ -36,6 +36,7 @@
 * [[Helm]]
 * [[Helm (2)|Helm-2]]
 * [[hydra ivy replacement]]
+* [[lsp-mode]]
 * [[Markdown-mode]]
 * [[multiple-cursors]]
 * [[Origami code folding]]

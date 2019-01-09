@@ -1,6 +1,9 @@
 (Most of) the power of `multiple-cursors.el` summarized in a single hydra. 
 
 ```elisp
+;; mc/num-cursors is not autoloaded
+(require 'multiple-cursors)
+
 (defhydra hydra-multiple-cursors (:hint nil)
   "
  Up^^             Down^^           Miscellaneous           % 2(mc/num-cursors) cursor%s(if (> (mc/num-cursors) 1) \"s\" \"\")

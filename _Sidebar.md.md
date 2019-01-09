@@ -43,7 +43,7 @@
 * [[PDF-Tools]]
 * [[Projectile]]
 * [[Projectile & Fixmee|Projectile-&-Fixmee]]
-* [[Smartparens]]
+* [[smartparens]]
 * [[Twittering]]
 * [[YASnippet]]
 * [[mu4e]]

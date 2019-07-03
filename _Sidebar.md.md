@@ -7,6 +7,7 @@
 * [[Hydra-Colors]]
 * [[internals]]
 * [[Nesting-Hydras]]
+* [[Prefix-map]]
 
 # Example hydras
 ## Emacs

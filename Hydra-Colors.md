@@ -97,7 +97,7 @@ A check for at least one blue head exists in `defhydra`, so that you don't get s
 
 Here's an example of an amaranth Hydra:
 
-```cl
+```elisp
 (global-set-key
  (kbd "C-z")
  (defhydra hydra-vi
@@ -125,3 +125,16 @@ assigned to the body. An amaranth body will always have some amaranth heads and 
 
 ## More info
 http://oremacs.com/2015/02/19/hydra-colors-reloaded/
+
+## Custom face colors
+
+You can also use the string literal with face properties to emphasize certain parts that are not key
+bindings:
+
+```elisp
+(defhydra hydra-test (:hint nil)
+  #("
+_a_: forward"
+    6 13 (face warning))
+  ("a" forward-char))
+```

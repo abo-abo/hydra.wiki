@@ -5,7 +5,7 @@ See [the story behind this hydra](http://heikkil.github.io/blog/2015/03/22/hydra
 ````cl
      (defun my/insert-unicode (unicode-name)
        "Same as C-x 8 enter UNICODE-NAME."
-       (insert-char (gethash unicode-name (ucs-names)))))
+       (insert-char (gethash unicode-name (ucs-names))))
 
      (global-set-key
       (kbd "C-x 9")

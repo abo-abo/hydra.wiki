@@ -12,7 +12,7 @@ Instead of the version below, you may prefer to use the version at https://githu
 
 ## Hydra
 
-```elisp
+```lisp
   (defun profiler-running-modes ()
     (let ((running-modes
            (-non-nil (list (if (profiler-cpu-running-p) "cpu")

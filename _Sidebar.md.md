@@ -13,6 +13,7 @@
 # Example hydras
 ## Emacs
 * [[Emacs]]
+* [[elisp profiling]]
 * [[Compilation]]
 * [[Dired]]
 * [[Flycheck]]

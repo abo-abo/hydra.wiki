@@ -1,6 +1,6 @@
 ## Twittering configuration
 
-I have this twittering configuration:
+I have this [`twittering-mode`](http://twmode.sourceforge.net/) configuration:
 
 ```elisp
   (use-package twittering-mode

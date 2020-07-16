@@ -22,20 +22,32 @@ Instead of the version below, you may prefer to use the version at https://githu
         "stopped")))
 
   (defhydra hydra-profiler
-    (:color red)
+    (:color red :hint nil)
     "
 elisp profiling (currently %s(profiler-running-modes))
 
+^^Start / stop                          Reporting
+^-^----------------------------------   ^-^----------------------------
+_s_: start (prompt for mode)            _r_: show report
+_c_: start CPU profiling
+_m_: start memory profiling             _f_: find profile
+_b_: start both CPU+memory profiling    _4_: find profile other window
+_._: stop profiling                     _5_: find profile other frame
+_R_: reset profiler logs
+
+_q_: quit
+_C_: customize profiler options
 "
-    ("s" profiler-start "start (prompt for mode)" :column "Start / stop")
-    ("c" (profiler-start 'cpu) "start CPU profiling")
-    ("m" (profiler-start 'mem) "start memory profiling")
-    ("b" (profiler-start 'cpu+mem) "start both CPU+memory profiling")
-    ("." profiler-stop "stop")
-    ("R" profiler-reset "Reset")
-    ("q" nil "Cancel")
-    ("r" profiler-report "report" :column "Reporting" :color blue)
-    ("f" profiler-find-profile "find profile")
-    ("4" profiler-find-profile-other-window "find profile other window")
-    ("5" profiler-find-profile-other-frame  "find profile other frame"))
+    ("s" hydra-profiler/profiler-start)
+    ("c" (hydra-profiler/profiler-start 'cpu))
+    ("m" (hydra-profiler/profiler-start 'mem))
+    ("b" (hydra-profiler/profiler-start 'cpu+mem))
+    ("." hydra-profiler/profiler-stop)
+    ("R" profiler-reset)
+    ("q" nil)
+    ("C" (customize-group "profiler"))
+    ("r" profiler-report :color blue)
+    ("f" profiler-find-profile)
+    ("4" profiler-find-profile-other-window)
+    ("5" profiler-find-profile-other-frame))
 ```

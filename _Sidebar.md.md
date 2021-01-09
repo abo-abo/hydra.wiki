@@ -30,6 +30,7 @@
 * [emacspeak-muggles](https://github.com/tvraman/emacspeak/blob/master/lisp/emacspeak-muggles.el)
 * [[Version Control]]
 * [[Window-Management]]
+* [[Emacs 27 tab-bar-mode]]
 
 ## Emacs Plugins
 * [[Breadcrumb]]

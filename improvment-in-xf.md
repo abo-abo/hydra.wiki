@@ -107,6 +107,21 @@ type "xf" you can hit the <kbd>x</kbd>, wait a moment, and then proceed.
 
 (global-set-key "x" #'x-hydra/body)
 ```
+
+The following is an improvement, since you do not want to visit a file whilst
+leaving the previous file modified.
+```lisp
+(defun x-hydra-pre ()
+       (let ((timer (timer-create)))
+         (timer-set-time timer (timer-relative-time (current-time) 1))
+         (timer-set-function timer '(lambda () (progn (insert "x") (hydra-keyboard-quit))))
+         (timer-activate timer)))                   
+(defhydra x-hydra (:body-pre x-hydra-pre
+                         :color blue
+                         :hint nil)            
+  ("f" (ido-find-file))) 
+(global-set-key "x" #'x-hydra/body) 
+```
 ### Outline minor mode
 
 Outline minor mode keybingings are often repeated and hard to remember. This hydra solve it with the same keybindings. outline-minor-mode must be enabled.

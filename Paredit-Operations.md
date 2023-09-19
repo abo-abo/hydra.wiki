@@ -1,20 +1,25 @@
 Paredit is very useful to handle parenthsis, in the same time, lots functions need to be bound.
 Thanks Hydra, let it can be integrate just one place.
 this hydra function tests in resolution 2560x1440, and use a lot unicode char to decorate, so you need to change char if you lack some font or install supposed font. 
-  here is Screenshoot: ![hydra-paredit](https://github.com/abo-abo/hydra/assets/8187457/4ed73e7d-6698-40da-b187-3a58698ff9f7)
+  here is Screenshoot:
+![hydra-paredit-2](https://github.com/abo-abo/hydra/assets/8187457/49db0fe6-247e-49ac-8446-da6f3f98d679)
+
+
+
 ```cl
 (defhydra hydra-paredit (:color pink )
     "
-    Move 𝐶𝑢𝑟𝑠𝑜𝑟				  🮡
-   🮠  In():  ⃰_i9_⃰› ⃓↑⎛⬎┃ ） ⃰_i0_⃰› （  ┃⬐⎞↑⃓  🮡       ⃰_8_⃰›front·barf▻   ￬▁⎛ַ↑ )         ⃰_9_⃰› ┃⎛wrap⎠        ⃰_0_⃰›  ( ַ↑⎠▁⮯  ◅back·barf
-  ╵					   ╵					 ‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-  ╵   Out():  ⃰_o9_⃰› ￬┃⎛↑⃓ )  _o0_› ( ⃓↑⎞￬❙     ╵          ⃰_p_⃰›front·slurp▻  ַ↑⎛⮯▁  				 ⃰ _\\_ ⃰›  ▁⮮⎠ַ↑  ◅back·slur
-  🮡────────────────────────────────────────🮠
-     Leave():  ⃰_;_⃰  ⃰_'_⃰›  ￬❙（  ⇠pre.⃓ ﹑ ⃓next⇢ ）┃￬	Wrap():    ⃰C-u _9_⃰›   (sym┃ ⇢₎  ┈  ➜)↓eobp.
-  🮡─────────────────────────────────────────────────🮢	  Wrap[]<>{}:	⃰_[_⃰›  ┃⟦sym⟧       ⃰_,_⃰ ›  ┃🮤sym🮥       ⃰_{_⃰ ›  ⎨sym⎬
-       ⃰_k_⃰›  ⃰ kill ⎛𝑠𝑦𝑚⎠ ⃰		            🮡────────────────────────────────────────────────────────────────────────
-       ⃰_m_⃰›  ⃰ mark ⎛𝑠𝑦𝑚⎠ ⃰       _r_ ›  ⧘ Remove ⧙      _j_ › （ ₎ Join ₍ ）     ⃰ _/_ ⃰ › Apart ▻  ( ） _/_ （ )        _C-q_ , _q_ › quit
-    ──────────────────────⍲──────────────────────⍲─────────────────────⍲────────────────────────────────
+    𝑀ove 𝐶𝑢𝑟𝑠𝑜𝑟┃			      🮡
+   🮠  In():  ˲⃰_i9_˱› ⃰ ⃓↑⎛⬎┃ ）⃰  ˲_i0_˱› （  ┃⬐⎞↑⃓  🮡        ˲_8_˱›f·barf▻  ⃰ ￬▁⎛ַ↑ ) ⃰         ˲_9_˱› ⃰ ┃⎛wrap⎠ ⃰        ˲_0_˱› ⃰ ( ַ↑⎠▁⮯ ⃰  ◅back·barf
+  ╵						╵				      ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+  ╵   Out():  ˲_o9_˱› ⃰ ￬┃⎛↑⃓ ) ⃰   ˲_o0_˱› ⃰ ( ⃓↑⎞￬❙ ⃰ ╵          ˲_p_˱›f·slurp▻  ⃰ ַ↑⎛⮯▁ ⃰  				 ˲_\\_˱› ⃰ ▁⮮⎠ַ↑ ⃰  ◅back·slur
+  🮡─────────────────────────────────────────────🮠
+    𝐿eave():  pre› ⃰ ￬❙（  ⇠⃓ ˲_;_˱  ˲_'_˱ ⃓⇢ ）┃￬ ⃰ ‹next
+  🮡─────────────────────────────────────────────────🮢    Wrap [] <> {}:  ˲_[_˱› ⃰ ┃⟦sym⟧ ⃰      ˲_,_˱ › ⃰ ┃🮤sym🮥 ⃰      ˲_{_˱ › ⃰ ⎨sym⎬ ⃰
+       ˲_k_˱›  ⃰ kill ⎛𝑠𝑦𝑚⎠ ⃰		            🮡──────────────────────────────────────────────────────────────────────────────────🮠
+       ˲_m_˱›  ⃰ mark ⎛𝑠𝑦𝑚⎠ ⃰      ˲_u_˱ ›  ⧘ Remove ⧙      ˲_j_˱ › （ ₎ Join ₍ ）     ˲_/_˱ › Apart ▻  ( ） _/_ （ )      ˲_C-q_˱ , ˲_q_˱ › quit
+   🮡────────────────────────⍲─────────────────────⍲───────────────────────⍲──────────────────────────────🮠
+       𝐻𝑦𝑑𝑟𝑎 — ⸨ 𝑷𝒂𝒓𝒆𝒅𝒊𝒕 ⸩
 "
     ("q" nil)
     ("C-q" nil)

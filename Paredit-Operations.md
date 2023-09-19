@@ -1,7 +1,7 @@
 Paredit is very useful to handle parenthsis, in the same time, lots functions need to be bound.
 Thanks Hydra, let it can be integrate just one place.
 this hydra function tests in resolution 2560x1440, and use a lot unicode char to decorate, so you need to change char if you lack some font or install supposed font. 
-  here is [Screenshoot_in_imgur](https://imgur.com/a/n89i4zs) .
+  here is Screenshoot: ![hydra-paredit](https://github.com/abo-abo/hydra/assets/8187457/4ed73e7d-6698-40da-b187-3a58698ff9f7)
 ```cl
 (defhydra hydra-paredit (:color pink )
     "

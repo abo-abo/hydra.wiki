@@ -3,6 +3,7 @@
 * [[Binding-Styles]]
 * [[Basics]]
 * [[Verbosity]]
+* [[Verbosity-Long-Short]]
 * [[Conditional-Hydra]]
 * [[defcustom]]
 * [[Hydra-Colors]]
